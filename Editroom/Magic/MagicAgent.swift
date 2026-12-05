@@ -12,7 +12,7 @@ final class MagicAgent: ObservableObject {
     enum Kind: String, CaseIterable, Identifiable {
         case claude, chatgpt
         var id: String { rawValue }
-        var name: String { self == .claude ? "Claude" : "ChatGPT" }
+        var name: String { self == .claude ? "Claude" : "Codex" }
     }
 
     /// The Magic popover's tabs: an AI, or the built-in cut on this Mac.
@@ -47,9 +47,37 @@ final class MagicAgent: ObservableObject {
     /// The popover's tab, remembered.
     /// The prompt being typed in the Magic box, kept while it's closed and cleared when it's sent.
     @Published var prompt = ""
-    @Published var tab: Tab = Tab(rawValue: UserDefaults.standard.string(forKey: "magicTab") ?? "") ?? .claude {
+    @Published var tab: Tab = Tab(rawValue: UserDefaults.standard.string(forKey: "magicTab") ?? "") ?? .chatgpt {
         didSet { UserDefaults.standard.set(tab.rawValue, forKey: "magicTab") }
     }
+    @Published var useCodexConfiguration = UserDefaults.standard.object(forKey: "magicUseCodexConfiguration") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(useCodexConfiguration, forKey: "magicUseCodexConfiguration")
+            refreshCodexConfiguration()
+        }
+    }
+    @Published private(set) var codexConfiguration: CodexConfiguration?
+    @Published private(set) var codexConfigurationError: String?
+    private var codexRun: CodexRun?
+    private var usingCustomCodex = false
+
+    func refreshCodexConfiguration() {
+        do {
+            codexConfiguration = try CodexConfiguration()
+            codexConfigurationError = nil
+        } catch {
+            codexConfiguration = nil
+            codexConfigurationError = error.localizedDescription
+        }
+    }
+
+    private func preferenceKey(_ field: String, _ kind: Kind) -> String {
+        if kind == .chatgpt, useCodexConfiguration {
+            return "magicCustomCodex.\(codexConfiguration?.providerID ?? "").\(codexConfiguration?.providerName ?? "").\(field)"
+        }
+        return "magic\(field).\(kind.rawValue)"
+    }
+
     /// The model and effort of the run in progress, for its note.
     private var runDetail = ""
     private var lastSeconds = 0.0
@@ -75,6 +103,7 @@ final class MagicAgent: ObservableObject {
 
     /// Connected in AI Agents (or from the Magic popover), with AI Agents on.
     func connected(_ kind: Kind) -> Bool {
+        if kind == .chatgpt, useCodexConfiguration { return codexConfiguration != nil }
         let c = AgentConnect.shared
         guard MCPServer.shared.enabled else { return false }
         switch kind {
@@ -132,6 +161,11 @@ final class MagicAgent: ObservableObject {
                 ("claude-haiku-5-5", "Haiku 5.5", "Fastest"), ("claude-fable-5-2", "Fable 5.2", "Most capable"),
             ].map { ModelOption(id: $0.0, name: $0.1, blurb: $0.2, efforts: efforts) }
         case .chatgpt:
+            if useCodexConfiguration {
+                return codexConfiguration?.models.map {
+                    ModelOption(id: $0.id, name: $0.name, efforts: $0.efforts, defaultEffort: $0.defaultEffort)
+                } ?? []
+            }
             // Just these, in this order. Names and efforts come from Codex's own list when it has them.
             let picks = [("gpt-6.2-sol", "GPT-6.2-Sol"), ("gpt-6.2-astra", "GPT-6.2-Astra"),
                          ("gpt-6.1-terra", "GPT-6.1-Terra"), ("gpt-6-luna", "GPT-6-Luna")]
@@ -156,14 +190,18 @@ final class MagicAgent: ObservableObject {
     /// The chosen model: the one picked last time if it's still offered, or the first.
     func model(for kind: Kind) -> String {
         let options = models(for: kind)
-        let saved = UserDefaults.standard.string(forKey: "magicModel.\(kind.rawValue)") ?? ""
-        return options.contains { $0.id == saved } ? saved : options.first?.id ?? ""
+        let saved = UserDefaults.standard.string(forKey: preferenceKey("Model", kind)) ?? ""
+        if options.contains(where: { $0.id == saved }) { return saved }
+        if kind == .chatgpt, useCodexConfiguration { return codexConfiguration?.model ?? "" }
+        return options.first?.id ?? ""
     }
 
     func effort(for kind: Kind) -> String {
         let option = models(for: kind).first { $0.id == model(for: kind) }
-        let saved = UserDefaults.standard.string(forKey: "magicEffort.\(kind.rawValue)") ?? ""
+        let saved = UserDefaults.standard.string(forKey: preferenceKey("Effort", kind)) ?? ""
         if let option, option.efforts.contains(saved) { return saved }
+        if kind == .chatgpt, useCodexConfiguration,
+           let configured = codexConfiguration?.effort, option?.efforts.contains(configured) == true { return configured }
         return option?.defaultEffort ?? ""
     }
 
@@ -174,8 +212,8 @@ final class MagicAgent: ObservableObject {
 
     func setModel(_ id: String, effort: String, for kind: Kind) {
         objectWillChange.send()
-        UserDefaults.standard.set(id, forKey: "magicModel.\(kind.rawValue)")
-        UserDefaults.standard.set(effort, forKey: "magicEffort.\(kind.rawValue)")
+        UserDefaults.standard.set(id, forKey: preferenceKey("Model", kind))
+        UserDefaults.standard.set(effort, forKey: preferenceKey("Effort", kind))
     }
 
     /// "Opus 5.5 · Low"
@@ -395,7 +433,14 @@ final class MagicAgent: ObservableObject {
 
     private func start(request: String, with kind: Kind, model: EditorModel, pointers given: MagicPointers?) {
         guard !running, !MagicShow.isRunning else { return }
-        // Disconnected in AI Agents means Magic doesn't use it either.
+        if kind == .chatgpt, useCodexConfiguration {
+            refreshCodexConfiguration()
+            guard codexConfiguration != nil else {
+                return alert("Codex configuration unavailable", codexConfigurationError ?? "Refresh the configuration in Magic.")
+            }
+        }
+        usingCustomCodex = kind == .chatgpt && useCodexConfiguration
+        // External agent connections are independent from the custom Codex mode.
         AgentConnect.shared.refresh()
         guard available.contains(kind) else {
             log("MAGIC AI \(kind.rawValue) isn't connected")
@@ -422,7 +467,7 @@ final class MagicAgent: ObservableObject {
                 alert("Couldn't start Magic", "Editroom couldn't open its connection for \(kind.name).")
                 return done()
             }
-            guard await signIn(kind, cli) else { return done() }
+            if !usingCustomCodex { guard await signIn(kind, cli) else { return done() } }
             guard !stopped, let endpoint = MCPServer.shared.localEndpoint else { return done() }
             let d = MCPDraft.open(model.project, model: model)
             d.playhead = pointers.playhead
@@ -447,6 +492,7 @@ final class MagicAgent: ObservableObject {
         draft?.close()
         draft = nil
         process = nil
+        codexRun = nil
         running = false
         status = nil
         if startedServer, !MCPServer.shared.enabled { MCPServer.shared.stop() }
@@ -549,6 +595,22 @@ final class MagicAgent: ObservableObject {
             if !model(for: kind).isEmpty { p.arguments! += ["--model", model(for: kind)] }
             if !effort(for: kind).isEmpty { p.arguments! += ["--effort", effort(for: kind)] }
         case .chatgpt:
+            if usingCustomCodex {
+                do {
+                    guard let configuration = codexConfiguration else { return done() }
+                    let run = try configuration.prepare(model: self.model(for: kind), effort: effort(for: kind), endpoint: url,
+                                                        environment: Self.environment)
+                    codexRun = run
+                    var env = Self.environment
+                    env["CODEX_HOME"] = run.home.path
+                    p.environment = env
+                    p.arguments = ["exec", "--json", "--ephemeral", "--skip-git-repo-check",
+                                   "-s", "read-only", "-C", folder.path, "-"]
+                } catch {
+                    alert("Couldn't prepare Codex", error.localizedDescription)
+                    return done()
+                }
+            } else {
             p.arguments = [
                 // Web search (to find music); the shell stays read-only and offline.
                 "--search",
@@ -562,8 +624,9 @@ final class MagicAgent: ObservableObject {
             if !model(for: kind).isEmpty { p.arguments! += ["-m", model(for: kind)] }
             if !effort(for: kind).isEmpty { p.arguments! += ["-c", "model_reasoning_effort=\"\(effort(for: kind))\""] }
             p.arguments! += ["-"]
+            }
         }
-        p.environment = Self.environment
+        if p.environment == nil { p.environment = Self.environment }
         let input = Pipe(), output = Pipe(), errors = Pipe()
         p.standardInput = input
         p.standardOutput = output
@@ -688,6 +751,12 @@ final class MagicAgent: ObservableObject {
         log(String(format: "MAGIC AI finished code %d in %.0fs, %d tool calls, %d edits; said: %@", code, seconds,
                    draft?.calls ?? 0, edits.count, lastMessage))
         if edits.isEmpty { MagicThinking.current?.end() }
+        if usingCustomCodex, edits.isEmpty, failure != nil || code != 0 {
+            // Relay authentication errors must never fall back to official browser login.
+            return alert("Codex provider couldn't make the edit",
+                         "Check the provider, API key, model and remaining quota in CC Switch, then refresh Magic. "
+                         + "The provider must support Responses, image input and tool calls. No changes were applied.")
+        }
         if edits.isEmpty, failure != nil || code != 0, Self.signInExpired(failure ?? "") || Self.signInExpired(stderr) {
             log("MAGIC AI failure: signed out \(failure ?? "") \(stderr.suffix(400))")
             return signInAgain(kind)

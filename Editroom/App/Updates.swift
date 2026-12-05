@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import Sparkle
 
@@ -19,6 +20,10 @@ final class Updates: ObservableObject {
 
     /// Started a moment after launch, so a first-run prompt never holds up the editor window.
     func start() {
+        if Bundle.main.object(forInfoDictionaryKey: "EditroomRelayBuild") as? Bool == true {
+            canCheck = true
+            return
+        }
         guard active, updater == nil else { return }
         let u = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: driver, delegate: delegate)
         driver.updater = u
@@ -31,7 +36,11 @@ final class Updates: ObservableObject {
         #endif
     }
 
-    func check() { updater?.checkForUpdates() }
+    func check() {
+        if Bundle.main.object(forInfoDictionaryKey: "EditroomRelayBuild") as? Bool == true {
+            NSWorkspace.shared.open(URL(string: "https://github.com/Elij-0402/Editroom/releases")!)
+        } else { updater?.checkForUpdates() }
+    }
 
     var automatic: Bool {
         get { updater?.automaticallyChecksForUpdates ?? false }

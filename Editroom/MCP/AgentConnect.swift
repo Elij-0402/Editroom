@@ -190,7 +190,7 @@ final class AgentConnect: ObservableObject {
     /// A small script that starts Editroom's connection program, finding Editroom even if it has moved.
     /// `from` tells Editroom which app is calling (so a disconnected one can be turned away).
     static func launcherScript(from: String = "") -> String {
-        let binary = Bundle.main.executableURL?.path ?? "/Applications/Editroom.app/Contents/MacOS/Editroom"
+        let binary = Bundle.main.executableURL?.path ?? "/Applications/Editroom Relay.app/Contents/MacOS/Editroom Relay"
         return """
         #!/bin/sh
         # Starts Editroom's connection for AI apps (Claude, ChatGPT's Codex).
@@ -199,7 +199,7 @@ final class AgentConnect: ObservableObject {
           found=$(/usr/bin/mdfind 'kMDItemCFBundleIdentifier == "\(editroomBundleID)"' | /usr/bin/head -n 1)
           [ -n "$found" ] && app="$found/Contents/MacOS/Editroom"
         fi
-        [ -x "$app" ] || app="/Applications/Editroom.app/Contents/MacOS/Editroom"
+        [ -x "$app" ] || app="/Applications/Editroom Relay.app/Contents/MacOS/Editroom Relay"
         exec "$app" --mcp\(from.isEmpty ? "" : " --from \(from)")
 
         """
@@ -419,6 +419,9 @@ final class AgentConnect: ObservableObject {
     /// The `codex` program: the one the ChatGPT app ships, or one installed on its own.
     var codexCLI: URL? {
         let fm = FileManager.default
+        // CC Switch configures the standalone CLI; prefer it to a bundled app copy.
+        let standalone = ["\(home.path)/.local/bin/codex", "/opt/homebrew/bin/codex", "/usr/local/bin/codex"]
+        if let path = standalone.first(where: { fm.isExecutableFile(atPath: $0) }) { return URL(fileURLWithPath: path) }
         for id in Self.chatgptBundleIDs {
             if let app = Self.appURL(id) {
                 let c = app.appendingPathComponent("Contents/Resources/codex-cli/bin/codex")

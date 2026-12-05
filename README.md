@@ -1,3 +1,36 @@
+# Editroom Relay
+
+A personal fork of [robbietilton/Editroom](https://github.com/robbietilton/Editroom), adding support for the existing Codex provider configuration managed by CC Switch.
+
+## Use your configured provider
+
+1. Install the standalone Codex CLI and configure its provider in CC Switch. The provider must support the Responses API and tool calls; visual editing also needs image input.
+2. Open **Magic → Codex → CC Switch / Codex config**. No official account login is requested in this mode.
+3. Check the provider name, choose a model and enter your editing request. After switching providers in CC Switch, click **Refresh** or reopen Magic.
+
+The app reads `$CODEX_HOME/config.toml` (normally `~/.codex/config.toml`) and its `model_catalog_json`. It supports inline provider credentials, API keys in `auth.json`, and environment credentials available to the app. It does not read CC Switch's database, copy your settings into the repository, or change the original Codex configuration. Named Codex profiles and keychain-only provider credentials are not imported in this preview.
+
+Each run gets a private temporary configuration containing the selected provider and Editroom tools only. Other MCP servers, hooks and personal instructions are not imported. The temporary configuration is removed when the run ends. Provider usage is billed by your provider. Claude and the official Codex mode retain the upstream authentication flow.
+
+## Downloads and builds
+
+[Downloads](https://github.com/Elij-0402/Editroom/releases) are published as preview releases. **Editroom Relay.app** uses a separate bundle identifier and can coexist with the original app. Upstream automatic updates are disabled; **Check for Updates** opens this fork's releases.
+
+GitHub Actions builds an Apple silicon DMG and ZIP on pushes to `main`. A `relay-v*` tag publishes a preview release after tests and compilation pass. Builds are ad-hoc signed, **not Apple-notarized**; macOS may require approval in **System Settings → Privacy & Security**. Developer ID signing and notarization are needed for a normal trusted distribution.
+
+Local build (full Xcode 26+ required):
+
+```sh
+swift test
+bash scripts/build-relay.sh
+```
+
+Output: `dist/Editroom-Relay-macOS-arm64.dmg` and `.zip`. The original `scripts/release.sh` / `publish.sh` are upstream references; use `build-relay.sh` and the workflow for this fork.
+
+The original MIT notice and bundled FFmpeg/Sparkle notices remain applicable. TOMLKit is MIT licensed and includes toml++ (MIT).
+
+---
+
 <p align="center"><img src="docs/icon.png" width="128" alt="Editroom icon"></p>
 
 # Editroom

@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		CA0000000000000000000102 /* ffmpeg in Copy ffmpeg */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000101 /* ffmpeg */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CA0000000000000000000203 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000000202 /* Sparkle */; };
+		CB0000000000000000000003 /* TOMLKit in Frameworks */ = {isa = PBXBuildFile; productRef = CB0000000000000000000002 /* TOMLKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -44,6 +45,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CA0000000000000000000203 /* Sparkle in Frameworks */,
+				CB0000000000000000000003 /* TOMLKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,6 +91,7 @@
 			name = Editroom;
 			packageProductDependencies = (
 				CA0000000000000000000202 /* Sparkle */,
+				CB0000000000000000000002 /* TOMLKit */,
 			);
 			productName = Editroom;
 			productReference = CA0000000000000000000001 /* Editroom.app */;
@@ -120,6 +123,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				CA0000000000000000000201 /* XCRemoteSwiftPackageReference "Sparkle" */,
+				CB0000000000000000000001 /* TOMLKit */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CA0000000000000000000005 /* Products */;
@@ -212,17 +216,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Manual;
-				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_IDENTITY = "-";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 29;
-				DEVELOPMENT_TEAM = 3E4X3B9Z9T;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Editroom;
+				INFOPLIST_KEY_CFBundleDisplayName = "Editroom Relay";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -230,9 +234,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.2.8;
-				PRODUCT_BUNDLE_IDENTIFIER = com.wonderassembly.Editroom;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.elij0402.EditroomRelay;
 				PRODUCT_MODULE_NAME = Editroom;
-				PRODUCT_NAME = Editroom;
+				PRODUCT_NAME = "Editroom Relay";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -244,17 +248,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Manual;
-				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_IDENTITY = "-";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 29;
-				DEVELOPMENT_TEAM = 3E4X3B9Z9T;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Editroom;
+				INFOPLIST_KEY_CFBundleDisplayName = "Editroom Relay";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -262,9 +266,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.2.8;
-				PRODUCT_BUNDLE_IDENTIFIER = com.wonderassembly.Editroom;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.elij0402.EditroomRelay;
 				PRODUCT_MODULE_NAME = Editroom;
-				PRODUCT_NAME = Editroom;
+				PRODUCT_NAME = "Editroom Relay";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -302,6 +306,11 @@
 				minimumVersion = 2.6.0;
 			};
 		};
+        CB0000000000000000000001 /* TOMLKit */ = {
+            isa = XCRemoteSwiftPackageReference;
+            repositoryURL = "https://github.com/LebJe/TOMLKit.git";
+            requirement = { kind = exactVersion; version = 0.6.0; };
+        };
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -310,6 +319,11 @@
 			package = CA0000000000000000000201 /* XCRemoteSwiftPackageReference "Sparkle" */;
 			productName = Sparkle;
 		};
+        CB0000000000000000000002 /* TOMLKit */ = {
+            isa = XCSwiftPackageProductDependency;
+            package = CB0000000000000000000001 /* TOMLKit */;
+            productName = TOMLKit;
+        };
 /* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = CA0000000000000000000009 /* Project object */;

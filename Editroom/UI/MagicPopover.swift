@@ -26,13 +26,32 @@ struct MagicPopover: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             AITabs(selection: $ai.tab)
+            if ai.tab == .chatgpt {
+                Picker("Connection", selection: $ai.useCodexConfiguration) {
+                    Text("CC Switch / Codex config").tag(true)
+                    Text("Official account").tag(false)
+                }
+                .pickerStyle(.segmented)
+                .padding(.top, 12)
+                .disabled(ai.running)
+                if ai.useCodexConfiguration {
+                    HStack {
+                        Text(ai.codexConfiguration?.providerName ?? "Choose a provider in CC Switch")
+                            .font(.system(size: 11)).foregroundStyle(Theme.textDim)
+                        Spacer()
+                        Button("Refresh") { ai.refreshCodexConfiguration() }
+                            .disabled(ai.running)
+                    }
+                    .padding(.top, 8)
+                }
+            }
             content
                 .padding(.top, 12)
         }
         .padding(14)
         .frame(width: 380)
         .background(Theme.panel)
-        .onAppear { connections.refresh() }
+        .onAppear { connections.refresh(); ai.refreshCodexConfiguration() }
         .onChange(of: ai.available) { _, now in
             if let k = connecting, now.contains(k) {
                 justConnected = k
@@ -45,7 +64,14 @@ struct MagicPopover: View {
 
     @ViewBuilder private var content: some View {
         if let kind = ai.tab.kind {
-            if justConnected == kind {
+            if kind == .chatgpt, ai.useCodexConfiguration, let error = ai.codexConfigurationError {
+                Text(error).font(.system(size: 12)).foregroundStyle(Theme.textDim)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if kind == .chatgpt, ai.useCodexConfiguration, !ai.runnable(kind) {
+                Text("Install the Codex CLI used by CC Switch, then reopen Magic. An official account is not required for this mode.")
+                    .font(.system(size: 12)).foregroundStyle(Theme.textDim)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if justConnected == kind {
                 Centered(logo: AppLogo(kind: kind, size: 36), title: "\(kind.name) is connected",
                          text: kind == .claude ? "Tell it what to make. You can disconnect any time in AI Agents."
                                                : "Tell it what to make. To edit from the ChatGPT app as well, quit and reopen it once.") {
@@ -363,9 +389,11 @@ private struct PromptForm: View {
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(spacing: 5) {
                         ModelChip(ai: ai, kind: kind, manage: manage)
-                        EffortChip(ai: ai, kind: kind)
+                        if !ai.effort(for: kind).isEmpty { EffortChip(ai: ai, kind: kind) }
                     }
-                    PlanNote(text: "Uses your \(kind.name) plan")
+                    PlanNote(text: kind == .chatgpt && ai.useCodexConfiguration
+                             ? "Uses your configured provider · API usage billed by provider"
+                             : "Uses your \(kind.name) plan")
                 }
                 Spacer()
                 PillButton(title: "Make it", prominent: true, action: go)

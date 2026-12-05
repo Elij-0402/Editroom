@@ -16,3 +16,6 @@ claude_desktop_config.json
 *.key
 secrets*
 dist/
+
+.build/
+.swiftpm/

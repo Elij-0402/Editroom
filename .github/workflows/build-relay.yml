@@ -1,0 +1,51 @@
+name: Build Editroom Relay
+on:
+  push:
+    branches: [main]
+    tags: ['relay-v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configuration regression tests
+        run: swift test
+      - name: Build and package Apple silicon app
+        run: bash scripts/build-relay.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Editroom-Relay-macOS-arm64
+          path: dist/*
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/relay-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Editroom-Relay-macOS-arm64
+          path: dist
+      - name: Publish preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          cat > release-notes.md <<'NOTES'
+          Editroom Relay preview for Apple silicon Macs (macOS 14+).
+
+          In Magic, choose Codex → CC Switch / Codex config. Select a Responses-compatible provider in CC Switch first. This mode uses your own provider credentials and billing; it does not require an official account.
+
+          Download the DMG or ZIP below. This build is ad-hoc signed and is not Apple-notarized. macOS may require explicit approval in Privacy & Security. Automatic updates from the upstream app are disabled. This preview needs real-footage validation; protocol compatibility varies by provider.
+          NOTES
+          gh release create "$RELEASE_TAG" dist/* --prerelease --title "Editroom Relay $RELEASE_TAG" --notes-file release-notes.md
