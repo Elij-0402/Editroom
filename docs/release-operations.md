@@ -1,45 +1,48 @@
-# Relay 发布与回滚
+# ZXQ Cut 发布、迁移与回滚
 
-维护负责人：Elij-0402。唯一发布仓库：Elij-0402/Editroom。
+维护负责人：Elij-0402。发布目标：`Elij-0402/ZXQ-Cut`。应用版本 1.3.0，构建号 32，候选标签 `zxq-cut-v1.3.0-1`。这份文档不表示候选版本已经公开。
 
-## 合并与权限
+## 发布步骤
 
-- 所有产品变更通过 PR 进入 main。main 要求最新分支上的 `build` 检查成功、讨论解决，并禁止强推和删除；管理员同样受检查约束。
-- 当前仓库只有一个维护者，因此不要求无法满足的第二人批准。维护者检查差异、CI 和验收限制后合并；这不等同于独立审查。
-- 合并后自动删除远端功能分支；本地切回 main、快进更新，确认分支内容已合并后再删除本地功能分支。
-- `relay-v*` 标签禁止修改或删除。创建标签前确认对应提交已进入 main，且 main 的 CI 成功。
-- Actions 只使用固定提交 SHA 的官方 Actions。默认 token 只读；release 仅获 contents:write，失败告警任务仅获 issues:write。
+1. 通过 PR 将产品变更合入 main；检查构建、差异和未覆盖的验收项目。确认 GitHub 仓库 slug、描述、topics 已切换，社交预览使用 `docs/brand/social-preview.png`。
+2. 同步两种构建配置中的版本和构建号，以及 `docs/releases/zxq-cut-v版本-序号.md`。使用独立 tag 前缀；历史 `relay-v*` 标签及文件保留。
+3. 执行 Swift、Python 回归测试与原生 UI/短片导出验收，再构建和校验 ZIP/DMG。真实账号、安装、升级和长期项目仍需人工验收。
+4. 确认干净工作树中的提交已进入 main。用新的附注标签触发发布；`validate-release.sh` 要求 tag 与应用版本一致且提交属于 origin/main。
+5. 发布器只接受本仓库与 `zxq-cut-v*` 标签，拒绝缺少附件、脏工作树构建及源码提交不匹配。先上传草稿、校验 GitHub digest，再公开。已经公开的版本只核验，不覆盖原始附件。
+6. 发布后下载所有附件，校验 SHA-256。安装包内须保留完整许可；FFmpeg 对应源码须与二进制在同一 Release 持续可下载。
 
-## 发布
+附件：`ZXQ-Cut-macOS-arm64.dmg`、同名 ZIP、`ZXQ-Cut-licenses.zip`、`ffmpeg-9.1-corresponding-source.tar.gz`、`build-info.json`、`SHA256SUMS.txt`、`acceptance-evidence.zip`。
 
-1. 在 PR 中更新应用版本及构建号，并新增 `docs/releases/relay-v版本-序号.md`。不能重复使用旧标签或构建号。
-2. 完成配置测试、原生 UI 验收、构建和包校验。人工交互验收无法执行时必须在 Release 中说明；不得把原生截图当成鼠标 / 键盘验收。
-3. 合并后确认 main 上的 CI 成功。使用干净的 main 创建附注标签并推送；当前发布例子为 `relay-v1.2.9-1`。
-4. 工作流校验 Tag 与版本匹配、Tag 提交已合入 main，再运行全部测试。构建号和源码提交写入 `build-info.json`。
-5. Release 先创建为草稿；上传限定文件并核对 GitHub digest 后公开。已经公开的 Release 只校验现有文件，不覆盖附件。失败草稿可重试；旧版没有这套元数据时不要用新发布器重建它。
-6. 下载公开包，执行 `shasum -a 256 -c SHA256SUMS.txt`，验证 DMG、ZIP、解压 App 签名、arm64、版本 / 构建号和来源提交。安装启动及人工操作结果另行记录。
+`build-info.json` 记录版本、构建号、提交、工作树状态和构建输入指纹。包校验会只读挂载 DMG，与 ZIP 逐文件对照，再核验许可、底片、安装图标及 FFmpeg 签名以外的内容。验收 ZIP 不包含凭据或测试配置夹具。
 
-Release 附件：DMG、ZIP、SHA256SUMS.txt、build-info.json、acceptance-evidence.zip。验收证据只包含允许的日志、JSON 和 PNG，不包含本机凭据或测试夹具。Actions 副本保留 90 天，Release 副本长期保留。
+脚本保留 `build-relay.sh`、`verify-relay.sh` 等入口；`release.sh` 只构建，`publish.sh` 禁止使用原上游发布流程。当前为 ad-hoc 签名，未完成 Developer ID 签名/公证；自动更新没有连接上游 feed。
 
-`scripts/release.sh` 只构建 Relay 包；`scripts/publish.sh` 已禁用，防止误用上游发布地址、签名团队或 Sparkle feed。当前采用 ad-hoc 分发，正式 Developer ID 签名 / 公证需要维护者的 Apple 开发者证书及凭据另行配置。
+## 许可材料维护
 
-## 失败通知
+- 根 LICENSE 和 `Licenses/Editroom-MIT.txt` 必须保持上游原文，不能替换为维护者的姓名。
+- 更改依赖版本时，重新核查锁定版本的 LICENSE 和内嵌通知；同步 `license-dependencies.json`、完整许可、NOTICE、副本、离线 HTML 及 `licenses-manifest.json`。只改哈希来绕过检查不构成审查。
+- 更换 FFmpeg 时更新 source.json、源码包和配置，使用锁定脚本重建生成 build-record；禁止将来源不明的预编译程序塞回 Vendor。
+- 历史 Relay 安装包缺少分发材料这一问题不能靠新包倒推解决。需单独追溯旧二进制的确切来源，补公告/许可/对应源码或提供升级说明；本次重编译源码包不能冒充旧二进制的对应源码。保留旧校验和，不静默替换已公开二进制。
 
-- PR 检查状态显示在 GitHub PR，当前任务由 T3 PR watch 跟进。
-- main 或发布任务失败时，工作流创建按 run ID 去重的 Issue，分配给 Elij-0402，并附运行链接；不发送日志内容或密钥。
-- Issue 分配提供仓库内可追踪提醒。个人邮件 / App 通知由账户设置决定，当前 API 无 notifications scope，不能声称邮件已送达。
-- 负责人打开失败日志，确认代码、环境或发布问题；修复走新 PR。已公开版本不删除、不覆盖；问题解决后关闭对应失败 Issue。
+## Relay 升级迁移
+
+- 先备份项目及关联素材，退出 Relay。安装 ZXQ Cut 后，将旧应用移到备份目录；两者共享 `io.github.elij0402.EditroomRelay`，不要同时运行。
+- 保留 `~/Library/Application Support/Editroom Relay` 及原有偏好；继续读取 `.room` / `.cutplay`。内部 target/module/scheme 名称不作为外部产品品牌。
+- 外部 AI 客户端重新连接 ZXQ Cut。新 MCP 名 `zxq_cut`、启动器 `zxq-cut-mcp`、扩展 `ZXQ-Cut.mcpb`。已有 `editroom` 条目不自动改写或删除。
+- 人工检查旧条目的 command/args 或 URL：指向上游 Editroom 的保留；指向旧 Relay 的，在备份后按需手动停用。Codex 新连接会保存首次备份 `config.toml.before-zxq-cut`。
+- 手工设置的 `zxq_cut` 条目及被混入其他设置的托管区块会拒绝自动改动。先查看错误、备份配置，再人工整理；不要删除全部配置重试。
+- fork 保留的 MCP 端口为 47921，上游为 47920。此变更不迁移网络端口。
 
 ## 回滚
 
-触发条件：新版无法启动、项目读写异常，或本次 UI 导航阻断工作。先保存现场和日志，停止继续编辑受影响的原项目。
+1. 保存并复制项目和关联素材，退出 ZXQ Cut。保留数据、偏好和恢复目录。
+2. 优先使用自己留存且已验证的 Relay 安装包；历史基线为 `relay-v1.2.8-2`（版本 1.2.8、build 30）。
+3. 原已核验 SHA-256：DMG `d870ad0480808e8abff5c6168ce7f31b78d4e6665aab831686efc76fb1b962e4`；ZIP `56f228a45da5481b6162545a8278f835c51687404fb72b3dc7443538a1c2e124`。这些只验证旧包身份，不代表历史许可证缺口已经补齐。
+4. 使用项目副本验证打开、编辑、保存和导出；旧版若不兼容，停止回写原项目。必要时重新连接对应版本的 AI 扩展。
+5. 代码修复通过新的 PR、构建号和标签交付，不强推 main、不移动历史 tag、不覆盖旧附件。
 
-1. 保存并复制项目文件及关联素材到单独备份位置，退出 Editroom Relay。不要删除用户配置、素材、缓存或恢复文件。
-2. 从 `relay-v1.2.8-2` 下载原始 DMG / ZIP 和 SHA256SUMS.txt，核对以下已验证的校验和：
-   - DMG：`d870ad0480808e8abff5c6168ce7f31b78d4e6665aab831686efc76fb1b962e4`
-   - ZIP：`56f228a45da5481b6162545a8278f835c51687404fb72b3dc7443538a1c2e124`
-3. 旧包身份应为 `io.github.elij0402.EditroomRelay`、版本 1.2.8、build 30、arm64。保存新旧安装包；使用旧版替换应用，不修改用户项目或 CC Switch 凭据。
-4. 仅打开项目副本，确认时间线、素材、保存与导出行为；若失败，保留原备份并停止回写。回退操作和结果记录在故障 Issue。
-5. 代码层面从最新 main 创建回退分支，针对已合并变更执行 revert，提交 PR 并通过 CI；不要 reset / 强推 main，也不要移动旧 Tag。修复版本使用新的构建号和标签。
+自动原生验收覆盖项目往返与短片导出，不是完整人工回退演练。发布商标清算、Apple 公证及真实服务商操作需另外确认。
 
-2026-12-05 已完成回退基线的下载、SHA-256、DMG / ZIP 完整性、解压签名与应用身份验证。尚未完成桌面安装、项目副本恢复或真实素材演练；不得把包验证称为完整恢复演练。
+## CI 管理
+
+Actions 使用固定提交 SHA；构建默认只读，发布任务限 contents:write。已有失败告警任务仅对指定仓库的 main/发布失败创建去重 Issue；不在本次本地验收中发送通知。保护规则应同时覆盖旧 `relay-v*` 与新 `zxq-cut-v*`，防止已公开标签被改写或删除。

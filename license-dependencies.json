@@ -1,0 +1,9 @@
+{
+  "Package.resolved": {
+    "tomlkit": {"version": "0.6.0", "revision": "ec6198d37d495efc6acd4dffbd262cdca7ff9b3f"}
+  },
+  "Editroom.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+    "sparkle": {"version": "2.10.1", "revision": "ab7d71291238df6e0492143b120c9b696a35f603"},
+    "tomlkit": {"version": "0.6.0", "revision": "ec6198d37d495efc6acd4dffbd262cdca7ff9b3f"}
+  }
+}

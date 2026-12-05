@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location('publisher', ROOT / 'scripts/publish-relay.py')
 publisher = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(publisher)
-TAG = 'relay-v1.2.9-1'
+TAG = 'zxq-cut-v1.3.0-1'
 SHA = '1' * 40
 
 
@@ -26,7 +26,7 @@ class PublishTests(unittest.TestCase):
         notes = self.root / 'docs/releases'
         notes.mkdir(parents=True)
         (notes / (TAG + '.md')).write_text('Version-specific release notes')
-        self.metadata = {'source_commit': SHA, 'version': '1.2.9', 'build': '31'}
+        self.metadata = {'source_commit': SHA, 'version': '1.3.0', 'build': '32', 'source_dirty': False}
         for name in publisher.ASSET_NAMES:
             (self.dist / name).write_text(name)
         (self.dist / 'build-info.json').write_text(json.dumps(self.metadata))
@@ -37,7 +37,7 @@ class PublishTests(unittest.TestCase):
         self.published = self.root / 'published'
         self.published.mkdir()
         self.enterContext(patch.object(publisher, '__file__', str(self.root / 'scripts/publish-relay.py')))
-        self.enterContext(patch.dict('os.environ', {'GH_REPO': 'Elij-0402/Editroom', 'RELEASE_TAG': TAG}))
+        self.enterContext(patch.dict('os.environ', {'GH_REPO': 'Elij-0402/ZXQ-Cut', 'RELEASE_TAG': TAG}))
         self.enterContext(patch.object(publisher, 'gh', self.gh))
         self.enterContext(patch.object(publisher.subprocess, 'run', self.lookup))
 
@@ -134,6 +134,25 @@ class PublishTests(unittest.TestCase):
                 publisher.main()
         self.assertEqual(self.calls, [])
 
+    def test_uncommitted_build_refused_before_network(self):
+        for dirty in [True, None]:
+            self.metadata['source_dirty'] = dirty
+            (self.dist / 'build-info.json').write_text(json.dumps(self.metadata))
+            self.checksums(self.dist)
+            with self.assertRaisesRegex(SystemExit, 'uncommitted or unverifiable'):
+                publisher.main()
+            self.assertEqual(self.calls, [])
+
+    def test_missing_source_or_licenses_refused_before_network(self):
+        for name in ['ZXQ-Cut-licenses.zip', 'ffmpeg-9.1-corresponding-source.tar.gz']:
+            path = self.dist / name
+            original = path.read_bytes()
+            path.unlink()
+            with self.assertRaisesRegex(SystemExit, 'Missing distribution asset'):
+                publisher.main()
+            self.assertEqual(self.calls, [])
+            path.write_bytes(original)
+
 
 class ReleaseSourceTests(unittest.TestCase):
     def setUp(self):
@@ -145,7 +164,7 @@ class ReleaseSourceTests(unittest.TestCase):
         self.git('config', 'user.email', 'test@example.invalid')
         project = self.root / 'Editroom.xcodeproj'
         project.mkdir()
-        (project / 'project.pbxproj').write_text('MARKETING_VERSION = 1.2.9;\nCURRENT_PROJECT_VERSION = 31;\n')
+        (project / 'project.pbxproj').write_text('MARKETING_VERSION = 1.3.0;\nCURRENT_PROJECT_VERSION = 32;\n')
         notes = self.root / 'docs/releases'
         notes.mkdir(parents=True)
         (notes / (TAG + '.md')).write_text('Release notes')
@@ -175,8 +194,8 @@ class ReleaseSourceTests(unittest.TestCase):
         self.assertIn('must already be merged', result.stderr)
 
     def test_version_mismatch_is_rejected(self):
-        self.git('tag', 'relay-v2.0.0-1')
-        self.assertNotEqual(self.validate('relay-v2.0.0-1').returncode, 0)
+        self.git('tag', 'zxq-cut-v2.0.0-1')
+        self.assertNotEqual(self.validate('zxq-cut-v2.0.0-1').returncode, 0)
 
     def test_invalid_tag_is_rejected(self):
         self.assertNotEqual(self.validate('../../main').returncode, 0)

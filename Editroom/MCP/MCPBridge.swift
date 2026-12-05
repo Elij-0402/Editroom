@@ -1,3 +1,4 @@
+import CodexSupport
 import AppKit
 import Foundation
 
@@ -25,7 +26,7 @@ enum MCPBridge {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.setValue("application/json, text/event-stream", forHTTPHeaderField: "Accept")
             if let session { req.setValue(session, forHTTPHeaderField: "Mcp-Session-Id") }
-            if let from { req.setValue(from, forHTTPHeaderField: "X-Editroom-From") }
+            if let from { req.setValue(from, forHTTPHeaderField: "X-ZXQ-Cut-From") }
             let done = DispatchSemaphore(value: 0)
             var body: Data?, status = 0
             URLSession.shared.dataTask(with: req) { data, response, _ in
@@ -112,7 +113,7 @@ enum MCPBridge {
             }
             if reply == nil, id != nil {
                 let err: [String: Any] = ["jsonrpc": "2.0", "id": id ?? NSNull(),
-                                          "error": ["code": -32000, "message": "Editroom isn't answering. Open Editroom and turn on AI Agents (Editroom menu > AI Agents…)."]]
+                                          "error": ["code": -32000, "message": "ZXQ Cut isn't answering. Open ZXQ Cut and turn on AI Agents (ZXQ Cut menu > AI Agents…)."]]
                 reply = try? JSONSerialization.data(withJSONObject: err)
             }
             if let reply, id != nil, var out = String(data: reply, encoding: .utf8) {

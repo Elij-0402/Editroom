@@ -1,13 +1,13 @@
-name: Build Editroom Relay
+name: Build ZXQ Cut
 on:
   push:
     branches: [main, Feture]
-    tags: ['relay-v*']
+    tags: ['zxq-cut-v*']
   pull_request:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Existing relay-v* tag on main to publish (blank only builds the selected ref)'
+        description: 'Existing zxq-cut-v* tag on main to publish (blank only builds the selected ref)'
         required: false
         type: string
 
@@ -28,14 +28,14 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          [[ "$RELEASE_TAG" == relay-v* ]] && git check-ref-format "refs/tags/$RELEASE_TAG"
+          [[ "$RELEASE_TAG" == zxq-cut-v* ]] && git check-ref-format "refs/tags/$RELEASE_TAG"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Validate merged release source
-        if: startsWith(github.ref, 'refs/tags/relay-v') || inputs.release_tag != ''
+        if: startsWith(github.ref, 'refs/tags/zxq-cut-v') || inputs.release_tag != ''
         env:
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: bash scripts/validate-release.sh "$RELEASE_TAG"
@@ -59,7 +59,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Editroom-Relay-acceptance
+          name: ZXQ-Cut-acceptance
           path: |
             build/acceptance/*.log
             build/acceptance/magic-ui/*.log
@@ -69,16 +69,18 @@ jobs:
           retention-days: 90
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Editroom-Relay-macOS-arm64
+          name: ZXQ-Cut-macOS-arm64
           path: |
-            dist/Editroom-Relay-macOS-arm64.dmg
-            dist/Editroom-Relay-macOS-arm64.zip
+            dist/ZXQ-Cut-macOS-arm64.dmg
+            dist/ZXQ-Cut-macOS-arm64.zip
             dist/SHA256SUMS.txt
             dist/build-info.json
+            dist/ZXQ-Cut-licenses.zip
+            dist/ffmpeg-9.1-corresponding-source.tar.gz
             dist/acceptance-evidence.zip
           if-no-files-found: error
   release:
-    if: github.repository == 'Elij-0402/Editroom' && (startsWith(github.ref, 'refs/tags/relay-v') || (github.event_name == 'workflow_dispatch' && startsWith(inputs.release_tag, 'relay-v')))
+    if: github.repository == 'Elij-0402/ZXQ-Cut' && (startsWith(github.ref, 'refs/tags/zxq-cut-v') || (github.event_name == 'workflow_dispatch' && startsWith(inputs.release_tag, 'zxq-cut-v')))
     needs: build
     runs-on: ubuntu-latest
     concurrency:
@@ -93,7 +95,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Editroom-Relay-macOS-arm64
+          name: ZXQ-Cut-macOS-arm64
           path: dist
       - name: Publish release
         env:
@@ -102,7 +104,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: python3 scripts/publish-relay.py
   notify-failure:
-    if: always() && github.repository == 'Elij-0402/Editroom' && github.event_name != 'pull_request' && (needs.build.result == 'failure' || needs.release.result == 'failure') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/relay-v'))
+    if: always() && github.repository == 'Elij-0402/ZXQ-Cut' && github.event_name != 'pull_request' && (needs.build.result == 'failure' || needs.release.result == 'failure') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/zxq-cut-v'))
     needs: [build, release]
     runs-on: ubuntu-latest
     permissions:

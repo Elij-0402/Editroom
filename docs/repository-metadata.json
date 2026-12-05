@@ -1,0 +1,7 @@
+{
+  "name": "ZXQ-Cut",
+  "description": "Independent Editroom derivative for macOS, with CC Switch provider selection and verifiable releases.",
+  "homepage": "",
+  "topics": ["zxq-cut", "macos", "swift", "swiftui", "video-editor", "mcp", "codex", "claude", "cc-switch"],
+  "social_preview": "docs/brand/social-preview.png"
+}

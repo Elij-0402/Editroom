@@ -1,0 +1,1073 @@
+[
+  {
+    "path": ".githooks/pre-commit",
+    "status": "完全一致",
+    "upstream_blob": "e6d04ed74292bca88a774776fcb3f3a19d6eea3e",
+    "fork_blob": "e6d04ed74292bca88a774776fcb3f3a19d6eea3e",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": ".github/dependabot.yml",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "0b03ef2b073567e5d298c346acd2d04b9069a155",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": ".github/workflows/build-relay.yml",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "3803ae5f48a7737b80f9fae9d07b3e0ac2bdcbd9",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": ".gitignore",
+    "status": "已修改",
+    "upstream_blob": "e956d7d5af98da506d17b66ec3a2aa392550cd69",
+    "fork_blob": "86d5ba3eeda88559cf22025ad55913405df2dcd0",
+    "line_sequence_similarity": "87.8%"
+  },
+  {
+    "path": "Editroom.xcodeproj/project.pbxproj",
+    "status": "已修改",
+    "upstream_blob": "8713fd42e57661467a708cda60e1c30c181e49d1",
+    "fork_blob": "0c6691c24dc1baffd5e8c2a555d3894c4dce94e1",
+    "line_sequence_similarity": "92.4%"
+  },
+  {
+    "path": "Editroom.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "status": "已修改",
+    "upstream_blob": "3c98e6a43b346ef9487658dc9f5a4d5e3216c9a8",
+    "fork_blob": "0c5ca808d733ddf576f1350c3e0e3867a0d30d5e",
+    "line_sequence_similarity": "31.6%"
+  },
+  {
+    "path": "Editroom/App/EditroomApp.swift",
+    "status": "已修改",
+    "upstream_blob": "2864ee24d324fc35b72ae6024bd4c0ac8548d916",
+    "fork_blob": "1e5df41b9a4ddc6582286796ac454d77665225ab",
+    "line_sequence_similarity": "99.9%"
+  },
+  {
+    "path": "Editroom/App/FormatCheck.swift",
+    "status": "完全一致",
+    "upstream_blob": "c125618fdf19444287acabbcf0ccc6404f61f4e7",
+    "fork_blob": "c125618fdf19444287acabbcf0ccc6404f61f4e7",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/App/SelfTest.swift",
+    "status": "已修改",
+    "upstream_blob": "cf16806553dd4af10eac62208e18a961393ba226",
+    "fork_blob": "c9ce52a2b904645551062bb983debbf87718bb90",
+    "line_sequence_similarity": "100.0%"
+  },
+  {
+    "path": "Editroom/App/Shortcuts.swift",
+    "status": "完全一致",
+    "upstream_blob": "c5831fc2c01d9c7233a3b7a81c4ce7fcb7adcb1f",
+    "fork_blob": "c5831fc2c01d9c7233a3b7a81c4ce7fcb7adcb1f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/App/UpdateDriver.swift",
+    "status": "完全一致",
+    "upstream_blob": "1d1b4e531a75b686c94e1c02d98f18fd89090312",
+    "fork_blob": "1d1b4e531a75b686c94e1c02d98f18fd89090312",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/App/Updates.swift",
+    "status": "已修改",
+    "upstream_blob": "61f87b39decb3db0555a1fa338a43b0d3c44595a",
+    "fork_blob": "4ae5b040db1de04005f781435dbd05f55b7d318b",
+    "line_sequence_similarity": "88.4%"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AccentColor.colorset/Contents.json",
+    "status": "完全一致",
+    "upstream_blob": "d4b0cc07e52cdca5cef4c07103e55dcf100e7fdd",
+    "fork_blob": "d4b0cc07e52cdca5cef4c07103e55dcf100e7fdd",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "status": "完全一致",
+    "upstream_blob": "a1c16d3172d6245047ebf5a208a319b40701929a",
+    "fork_blob": "a1c16d3172d6245047ebf5a208a319b40701929a",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_128x128@1x.png",
+    "status": "已修改",
+    "upstream_blob": "7fd4f907eec4d46786427246b1766cef2fd3ea80",
+    "fork_blob": "29a408e04799a2097a7a166195a1a1f92a3457b1",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png",
+    "status": "已修改",
+    "upstream_blob": "e97012958c01be3d5a2ced0d1316d9cad37dc1ea",
+    "fork_blob": "66c28f472c1f99ba5433a576194bf995158742b4",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_16x16@1x.png",
+    "status": "已修改",
+    "upstream_blob": "8b87ddd2280758dcb404d94afb33f3ff78137cc9",
+    "fork_blob": "d2c0218e1692b035cae89840f994eb13af0a60ec",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png",
+    "status": "已修改",
+    "upstream_blob": "1964e147f96c06101c5985cab3ee8da8ff503ed1",
+    "fork_blob": "30b62c7d6cc4a65616a6ae668328ab4741dca5b4",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_256x256@1x.png",
+    "status": "已修改",
+    "upstream_blob": "e97012958c01be3d5a2ced0d1316d9cad37dc1ea",
+    "fork_blob": "66c28f472c1f99ba5433a576194bf995158742b4",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png",
+    "status": "已修改",
+    "upstream_blob": "cc940970bd10cf8120e500668f529257e96b8974",
+    "fork_blob": "fd62f8492bba143670b1cb53ca85d2ed3e1140ef",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_32x32@1x.png",
+    "status": "已修改",
+    "upstream_blob": "1964e147f96c06101c5985cab3ee8da8ff503ed1",
+    "fork_blob": "30b62c7d6cc4a65616a6ae668328ab4741dca5b4",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png",
+    "status": "已修改",
+    "upstream_blob": "388c00032c6976b5401f8bc8b485b4c8a1a45e67",
+    "fork_blob": "2a2c53859ddcd7e7f74bfc4e873601b0b54ec4fb",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_512x512@1x.png",
+    "status": "已修改",
+    "upstream_blob": "cc940970bd10cf8120e500668f529257e96b8974",
+    "fork_blob": "fd62f8492bba143670b1cb53ca85d2ed3e1140ef",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png",
+    "status": "已修改",
+    "upstream_blob": "00ebf81c19bee52ce26b2c0fc3edcd2585a9cae0",
+    "fork_blob": "e48dd12416098f51bd61b35030f16cd44019159d",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Assets.xcassets/Contents.json",
+    "status": "完全一致",
+    "upstream_blob": "46cba7dff03f1ab04c920fb8f00e73588f5e5aa2",
+    "fork_blob": "46cba7dff03f1ab04c920fb8f00e73588f5e5aa2",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/CodexSupport/CodexConfiguration.swift",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "9e008eacbd37acb90aba876cdd6062c5fee3e4f2",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/AudioEnhancer.swift",
+    "status": "已修改",
+    "upstream_blob": "e1c4dd6c89fab34b172d764b45635b291cccd3d1",
+    "fork_blob": "13467a02d496f0e18e98c8b8ebbfc3f3c6708dd4",
+    "line_sequence_similarity": "99.8%"
+  },
+  {
+    "path": "Editroom/Engine/AudioScrubber.swift",
+    "status": "完全一致",
+    "upstream_blob": "f1c1a4593141399944b95a751a0071bce1fdd2c5",
+    "fork_blob": "f1c1a4593141399944b95a751a0071bce1fdd2c5",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/AudioStream.swift",
+    "status": "完全一致",
+    "upstream_blob": "e4d87f011987cde4497a8787554095181340f5ff",
+    "fork_blob": "e4d87f011987cde4497a8787554095181340f5ff",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/CaptionRenderer.swift",
+    "status": "完全一致",
+    "upstream_blob": "f9c8563ffaef72a9a06915c1c37844d2fe4f4569",
+    "fork_blob": "f9c8563ffaef72a9a06915c1c37844d2fe4f4569",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/ClipEffects.swift",
+    "status": "完全一致",
+    "upstream_blob": "042d5b0618eef42fc30619d1cf1c3ef069ea42f9",
+    "fork_blob": "042d5b0618eef42fc30619d1cf1c3ef069ea42f9",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/CompositionBuilder.swift",
+    "status": "完全一致",
+    "upstream_blob": "3323b57a0df99fd6274ca402fa29cf0073e56e50",
+    "fork_blob": "3323b57a0df99fd6274ca402fa29cf0073e56e50",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/Exporter.swift",
+    "status": "完全一致",
+    "upstream_blob": "a2408dd997a247ce52304e8a989e77a2258b6453",
+    "fork_blob": "a2408dd997a247ce52304e8a989e77a2258b6453",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/FCPXMLExporter.swift",
+    "status": "完全一致",
+    "upstream_blob": "d674084710888264e4310e68dfd1250fe3c95f63",
+    "fork_blob": "d674084710888264e4310e68dfd1250fe3c95f63",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/Limiter.swift",
+    "status": "完全一致",
+    "upstream_blob": "60c331bc908d06f0a05dbd1893abbd4d363ab6bd",
+    "fork_blob": "60c331bc908d06f0a05dbd1893abbd4d363ab6bd",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/Loudness.swift",
+    "status": "完全一致",
+    "upstream_blob": "b624e9e9966aaf2b0e95d888ca96028fd5d2cf5b",
+    "fork_blob": "b624e9e9966aaf2b0e95d888ca96028fd5d2cf5b",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/MediaStore.swift",
+    "status": "已修改",
+    "upstream_blob": "e711b18bf0306e8a6f3c2e9845d0d8e1d9c0524f",
+    "fork_blob": "2b9f10c5463b2b6b66cb68b9f32161bdd5bacc64",
+    "line_sequence_similarity": "99.8%"
+  },
+  {
+    "path": "Editroom/Engine/Meters.swift",
+    "status": "完全一致",
+    "upstream_blob": "17f1196c69bc3445c9b96333253a8f3020854246",
+    "fork_blob": "17f1196c69bc3445c9b96333253a8f3020854246",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/PlaybackEngine.swift",
+    "status": "完全一致",
+    "upstream_blob": "39c2c7e0c937e975a02579199eddd999d1927839",
+    "fork_blob": "39c2c7e0c937e975a02579199eddd999d1927839",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/ReadGuard.swift",
+    "status": "完全一致",
+    "upstream_blob": "1aae647ec0366ced2ec0a7d71adf709e282ebb7e",
+    "fork_blob": "1aae647ec0366ced2ec0a7d71adf709e282ebb7e",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/Reverser.swift",
+    "status": "已修改",
+    "upstream_blob": "2f6627429fb7c900c94aed5964d7ce91232c1450",
+    "fork_blob": "2ceeed2daff6448610e1bddd06ff701c0cde6463",
+    "line_sequence_similarity": "99.8%"
+  },
+  {
+    "path": "Editroom/Engine/SceneTags.swift",
+    "status": "已修改",
+    "upstream_blob": "7537823405b5778195a12b16b15284b21eb48c89",
+    "fork_blob": "1f94cf148eaa5795a1d9303cb75f2c6b549e8189",
+    "line_sequence_similarity": "98.2%"
+  },
+  {
+    "path": "Editroom/Engine/ScrubCache.swift",
+    "status": "已修改",
+    "upstream_blob": "a08980e701f2f70899c7122a9e93ffbbecb50ae1",
+    "fork_blob": "91e75e2089e0f5ea0eb759079bff0184ea9ba24e",
+    "line_sequence_similarity": "99.5%"
+  },
+  {
+    "path": "Editroom/Engine/ScrubStrips.swift",
+    "status": "已修改",
+    "upstream_blob": "7234e94a4a9e0964b8cd543c596bd387646ab1eb",
+    "fork_blob": "de0c4508b97df51e4f60addc2deff9b6f598b483",
+    "line_sequence_similarity": "99.2%"
+  },
+  {
+    "path": "Editroom/Engine/SourceColor.swift",
+    "status": "已修改",
+    "upstream_blob": "88083ea7a8a4e9e2b3bcee49fa0a11b75844c219",
+    "fork_blob": "9bc7cf917d8d49769ed7d5dd46fb22618c3d32ac",
+    "line_sequence_similarity": "98.7%"
+  },
+  {
+    "path": "Editroom/Engine/TimelineCompositor.swift",
+    "status": "完全一致",
+    "upstream_blob": "f7481d93894abc77249961f364f1585f16dfadb9",
+    "fork_blob": "f7481d93894abc77249961f364f1585f16dfadb9",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Engine/Transcripts.swift",
+    "status": "已修改",
+    "upstream_blob": "634def616a108d6fc174202d2bdfb20f07fdb67a",
+    "fork_blob": "5019e2fea8aaa7f67baf77fb8d01e30e788102ac",
+    "line_sequence_similarity": "99.7%"
+  },
+  {
+    "path": "Editroom/Engine/Upscaler.swift",
+    "status": "完全一致",
+    "upstream_blob": "a15cc602f93afddccc69ab5e4b00085c78449624",
+    "fork_blob": "a15cc602f93afddccc69ab5e4b00085c78449624",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/MCP/AgentConnect.swift",
+    "status": "已修改",
+    "upstream_blob": "b8d2f09d36375cb2809e06f187c96ca79bc900a8",
+    "fork_blob": "e631c7c0e8c44fbced660b1e9ddf5af73c4f0b08",
+    "line_sequence_similarity": "98.7%"
+  },
+  {
+    "path": "Editroom/MCP/ContactSheet.swift",
+    "status": "完全一致",
+    "upstream_blob": "7a322a9a17c59034a3e74ac97c4f6a59bdccf8d5",
+    "fork_blob": "7a322a9a17c59034a3e74ac97c4f6a59bdccf8d5",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/MCP/MCPBridge.swift",
+    "status": "已修改",
+    "upstream_blob": "1afe76f2b8436fa6233c61c966c7e5b6f3f1334a",
+    "fork_blob": "1564374d0b613b13c0c310d224130339e73ac70f",
+    "line_sequence_similarity": "99.2%"
+  },
+  {
+    "path": "Editroom/MCP/MCPServer.swift",
+    "status": "已修改",
+    "upstream_blob": "7b4da573e2bb49579455d1f0088c78d27ce84282",
+    "fork_blob": "9657929e8eeb47df3a14bf749bcf73508b7101ad",
+    "line_sequence_similarity": "99.7%"
+  },
+  {
+    "path": "Editroom/MCP/MCPTools.swift",
+    "status": "完全一致",
+    "upstream_blob": "3cd46f8440ac49fb5cd7a839115cd2c5cce3a946",
+    "fork_blob": "3cd46f8440ac49fb5cd7a839115cd2c5cce3a946",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/MCP/MediaDownload.swift",
+    "status": "已修改",
+    "upstream_blob": "b99867988fe829dffff94d98b3c095c590ef52cf",
+    "fork_blob": "93fa0d3ad56ae410fd870028eed0d4831e61e7c7",
+    "line_sequence_similarity": "99.1%"
+  },
+  {
+    "path": "Editroom/Magic/AgentPresence.swift",
+    "status": "完全一致",
+    "upstream_blob": "0de37d49d4cc9471411b3d96b1b888081dbe2792",
+    "fork_blob": "0de37d49d4cc9471411b3d96b1b888081dbe2792",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/AutoPlanner.swift",
+    "status": "完全一致",
+    "upstream_blob": "b0942b07070675fa646f9ed34f354099a000691b",
+    "fork_blob": "b0942b07070675fa646f9ed34f354099a000691b",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalAdd.swift",
+    "status": "完全一致",
+    "upstream_blob": "3ec90eda68d36480ecaf47d7e2a984783d46dfac",
+    "fork_blob": "3ec90eda68d36480ecaf47d7e2a984783d46dfac",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalBrain.swift",
+    "status": "完全一致",
+    "upstream_blob": "57512c1b3fb88aff0ea6a48c5eaf7599331c6de9",
+    "fork_blob": "57512c1b3fb88aff0ea6a48c5eaf7599331c6de9",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalCaptions.swift",
+    "status": "完全一致",
+    "upstream_blob": "381100f6af98b698a4353fe12b89a28928708926",
+    "fork_blob": "381100f6af98b698a4353fe12b89a28928708926",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalCombined.swift",
+    "status": "完全一致",
+    "upstream_blob": "d15812fdcd11d076b9a8b95ae3afe657c6d14553",
+    "fork_blob": "d15812fdcd11d076b9a8b95ae3afe657c6d14553",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalImprover.swift",
+    "status": "完全一致",
+    "upstream_blob": "d1a97c5d3b4c760f81f52e82e5382c0ac9aacc97",
+    "fork_blob": "d1a97c5d3b4c760f81f52e82e5382c0ac9aacc97",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalPointed.swift",
+    "status": "完全一致",
+    "upstream_blob": "dbde0b6005bd01baf3168764b3c7780807ec348e",
+    "fork_blob": "dbde0b6005bd01baf3168764b3c7780807ec348e",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalRamp.swift",
+    "status": "完全一致",
+    "upstream_blob": "099cea2e4df429bc22a9aa5423e73b158059cb83",
+    "fork_blob": "099cea2e4df429bc22a9aa5423e73b158059cb83",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalSpeech.swift",
+    "status": "完全一致",
+    "upstream_blob": "d8db87d8d8ae58e6900bc09799447f2d2e7685c1",
+    "fork_blob": "d8db87d8d8ae58e6900bc09799447f2d2e7685c1",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalTitle.swift",
+    "status": "完全一致",
+    "upstream_blob": "682940f160bf706db11472639abb4fbc46efec92",
+    "fork_blob": "682940f160bf706db11472639abb4fbc46efec92",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/LocalZoom.swift",
+    "status": "完全一致",
+    "upstream_blob": "930bcab6a1f378cbc7179d73d785964f1d8d6372",
+    "fork_blob": "930bcab6a1f378cbc7179d73d785964f1d8d6372",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/MCPDraft.swift",
+    "status": "完全一致",
+    "upstream_blob": "8010f5ea008b6e83c8e6cd778b96d98ce8d27106",
+    "fork_blob": "8010f5ea008b6e83c8e6cd778b96d98ce8d27106",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/MagicAgent.swift",
+    "status": "已修改",
+    "upstream_blob": "61f8ff7054a4bccb541c1e09664bc13d930412f7",
+    "fork_blob": "5dbd1e5bf74e7c6f6cae26af1ce28463e626d37c",
+    "line_sequence_similarity": "92.9%"
+  },
+  {
+    "path": "Editroom/Magic/MagicHistory.swift",
+    "status": "完全一致",
+    "upstream_blob": "186cdca67560cdf97989b1768cb5c71e7f8972d6",
+    "fork_blob": "186cdca67560cdf97989b1768cb5c71e7f8972d6",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/MagicMentions.swift",
+    "status": "完全一致",
+    "upstream_blob": "48d540613798dc444e1d0cce05eaee918894587f",
+    "fork_blob": "48d540613798dc444e1d0cce05eaee918894587f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/MagicPlan.swift",
+    "status": "完全一致",
+    "upstream_blob": "22069003156fe10a1c6fbf6a03e2988a0c9e108c",
+    "fork_blob": "22069003156fe10a1c6fbf6a03e2988a0c9e108c",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/MagicShow.swift",
+    "status": "完全一致",
+    "upstream_blob": "d3d7cc88c286609947d302a0b7bb074bf86889f0",
+    "fork_blob": "d3d7cc88c286609947d302a0b7bb074bf86889f0",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/MagicThinking.swift",
+    "status": "完全一致",
+    "upstream_blob": "319d703127ff2404e17e62dcbf8551d43456cf36",
+    "fork_blob": "319d703127ff2404e17e62dcbf8551d43456cf36",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Magic/MediaAnalyzer.swift",
+    "status": "已修改",
+    "upstream_blob": "70fe9098e5fec64573bb35c5524e54bcdad0ddf3",
+    "fork_blob": "2deb7cff460cbcf5758dadfaf0e032e6d3ad56a4",
+    "line_sequence_similarity": "99.8%"
+  },
+  {
+    "path": "Editroom/Magic/MediaNotes.swift",
+    "status": "已修改",
+    "upstream_blob": "4023b394d4b5232b87894a02ffa62aad7084042a",
+    "fork_blob": "fac5500f8936a6de91bf01b63ec06f271bddd1ee",
+    "line_sequence_similarity": "97.4%"
+  },
+  {
+    "path": "Editroom/Model/Captions.swift",
+    "status": "完全一致",
+    "upstream_blob": "46ea8479926a807b6ebd57b1da1f7e5bb0c93751",
+    "fork_blob": "46ea8479926a807b6ebd57b1da1f7e5bb0c93751",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Model/ColorGrade.swift",
+    "status": "完全一致",
+    "upstream_blob": "bca34c95b952fc8afa252e0fd06edce202c454a8",
+    "fork_blob": "bca34c95b952fc8afa252e0fd06edce202c454a8",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Model/EditorModel.swift",
+    "status": "已修改",
+    "upstream_blob": "63d40c104798309e9a1378ad573373170bf4bc56",
+    "fork_blob": "9cca53ce70b9607c7398df4c9ac7d83c1ea20434",
+    "line_sequence_similarity": "100.0%"
+  },
+  {
+    "path": "Editroom/Model/MediaFolders.swift",
+    "status": "完全一致",
+    "upstream_blob": "173ef364daa12cf7bfc901388e6faa4bda90e3fa",
+    "fork_blob": "173ef364daa12cf7bfc901388e6faa4bda90e3fa",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Model/Project.swift",
+    "status": "完全一致",
+    "upstream_blob": "e84d89911323cdc7a028813fb2c9fb5103b760b4",
+    "fork_blob": "e84d89911323cdc7a028813fb2c9fb5103b760b4",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Model/PromisedMedia.swift",
+    "status": "已修改",
+    "upstream_blob": "385d622dccd2ae5978d8e380dc1fe28f654fc49d",
+    "fork_blob": "d85650dcd99c5ffb75017952dc12e33095b6ea87",
+    "line_sequence_similarity": "99.4%"
+  },
+  {
+    "path": "Editroom/Model/SourcePreview.swift",
+    "status": "完全一致",
+    "upstream_blob": "ed4c7343133645bd81cd958dc9100f901717bcfc",
+    "fork_blob": "ed4c7343133645bd81cd958dc9100f901717bcfc",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Model/SpeedRamp.swift",
+    "status": "完全一致",
+    "upstream_blob": "78f0cf944de3896b5302930e8b5fe3f404ca5d4b",
+    "fork_blob": "78f0cf944de3896b5302930e8b5fe3f404ca5d4b",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Model/Workspace.swift",
+    "status": "完全一致",
+    "upstream_blob": "99c9a1d3d98a3cf2c6dba97e2cc04794c5d0f5fc",
+    "fork_blob": "99c9a1d3d98a3cf2c6dba97e2cc04794c5d0f5fc",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Model/ZoomMove.swift",
+    "status": "完全一致",
+    "upstream_blob": "d1bc55c1080b02436d058909d20513fc6c4b7a61",
+    "fork_blob": "d1bc55c1080b02436d058909d20513fc6c4b7a61",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/Resources/Base.mp4",
+    "status": "完全一致",
+    "upstream_blob": "17e3d81f2aff1c08645c092061e1b5a7041e5135",
+    "fork_blob": "17e3d81f2aff1c08645c092061e1b5a7041e5135",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/ContentView.swift",
+    "status": "完全一致",
+    "upstream_blob": "beeff3cf46564100cfeecd95f7df4bcb8d886908",
+    "fork_blob": "beeff3cf46564100cfeecd95f7df4bcb8d886908",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/EditroomAlert.swift",
+    "status": "完全一致",
+    "upstream_blob": "6171d1defb285b966eee55a3d4979e33d8fa5934",
+    "fork_blob": "6171d1defb285b966eee55a3d4979e33d8fa5934",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/ExportProgress.swift",
+    "status": "完全一致",
+    "upstream_blob": "eed871c717c5b9b7e1c5511ae9e4cd873e910625",
+    "fork_blob": "eed871c717c5b9b7e1c5511ae9e4cd873e910625",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/ExportSheet.swift",
+    "status": "完全一致",
+    "upstream_blob": "fd58e83bf6138573a09ba22dc5c4c99d8818864f",
+    "fork_blob": "fd58e83bf6138573a09ba22dc5c4c99d8818864f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/InspectorView.swift",
+    "status": "完全一致",
+    "upstream_blob": "2c8bb574dc07a7b89c808de55d9a8395bcf910b5",
+    "fork_blob": "2c8bb574dc07a7b89c808de55d9a8395bcf910b5",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/LibraryView.swift",
+    "status": "已修改",
+    "upstream_blob": "8f43c69b3685b0b5b0cf9c5f93b34e63b72f2f29",
+    "fork_blob": "8f20a246d898aa5a494d694ae1b58f2bc25d62c6",
+    "line_sequence_similarity": "99.9%"
+  },
+  {
+    "path": "Editroom/UI/MagicPopover.swift",
+    "status": "已修改",
+    "upstream_blob": "2b7224949bca944ce3982b14af4c74a7de677824",
+    "fork_blob": "a1784ed53e7b5d0bd0b1d172b5e84543ecd2c1ff",
+    "line_sequence_similarity": "93.7%"
+  },
+  {
+    "path": "Editroom/UI/MentionField.swift",
+    "status": "完全一致",
+    "upstream_blob": "6828375d2399cb1e83686a4b5a794eee9748840e",
+    "fork_blob": "6828375d2399cb1e83686a4b5a794eee9748840e",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/PreviewView.swift",
+    "status": "完全一致",
+    "upstream_blob": "1a07d115603273dc23d0d52fd4432fb522a41e16",
+    "fork_blob": "1a07d115603273dc23d0d52fd4432fb522a41e16",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/SettingsView.swift",
+    "status": "已修改",
+    "upstream_blob": "997a426ff9f59fefd4c08a0e937218d098059444",
+    "fork_blob": "ae1035fcc8c50e9d816df71ac424ba94daa93106",
+    "line_sequence_similarity": "99.8%"
+  },
+  {
+    "path": "Editroom/UI/TabStrip.swift",
+    "status": "完全一致",
+    "upstream_blob": "90b08f77de030addfef2988a354604a9ed6439f7",
+    "fork_blob": "90b08f77de030addfef2988a354604a9ed6439f7",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/Theme.swift",
+    "status": "完全一致",
+    "upstream_blob": "6a3f7a65400d538741f90c3173cac393fcc3a85f",
+    "fork_blob": "6a3f7a65400d538741f90c3173cac393fcc3a85f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/TimelineCanvas.swift",
+    "status": "完全一致",
+    "upstream_blob": "316fa0430612205c1f54243ba7d29fe9dc96ffde",
+    "fork_blob": "316fa0430612205c1f54243ba7d29fe9dc96ffde",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/TimelineLayout.swift",
+    "status": "完全一致",
+    "upstream_blob": "39f7ea3ce03436fad52532f3cbe40e991344a481",
+    "fork_blob": "39f7ea3ce03436fad52532f3cbe40e991344a481",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/TimelinePanel.swift",
+    "status": "完全一致",
+    "upstream_blob": "e86f38a229cdc0779184eb0bb18f93609ae52566",
+    "fork_blob": "e86f38a229cdc0779184eb0bb18f93609ae52566",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/ViewerScreen.swift",
+    "status": "完全一致",
+    "upstream_blob": "0ca6a4e2afc1513bbf46ea4cbc8f62aedd25b425",
+    "fork_blob": "0ca6a4e2afc1513bbf46ea4cbc8f62aedd25b425",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Editroom/UI/WindowDrops.swift",
+    "status": "完全一致",
+    "upstream_blob": "0559e5847ebc020c869c4a48bdf2a5f29f47226d",
+    "fork_blob": "0559e5847ebc020c869c4a48bdf2a5f29f47226d",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Info.plist",
+    "status": "已修改",
+    "upstream_blob": "b1b54e011a2ff5bcb9645722d64f8e2f4182f9ea",
+    "fork_blob": "cde2ca5d643313dc65d5e2217c9649bac2e0ba3e",
+    "line_sequence_similarity": "94.4%"
+  },
+  {
+    "path": "LICENSE",
+    "status": "完全一致",
+    "upstream_blob": "cf9b2a73140b85804e2aeb51cc3db6fa80fc2f0c",
+    "fork_blob": "cf9b2a73140b85804e2aeb51cc3db6fa80fc2f0c",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Package.resolved",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "f46f77d9a207f7f95e631bd8cdd5aabf8fba48d9",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Package.swift",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "41fcacf84d102f4589c2b8e9446c0281d5fcbb59",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "README.md",
+    "status": "已修改",
+    "upstream_blob": "bea11e6eefac340a6eb86d7565ecf662c923c8e4",
+    "fork_blob": "e2d5f710c798428d1aca4f883580a49ec3c0026e",
+    "line_sequence_similarity": "33.3%"
+  },
+  {
+    "path": "Tests/CodexSupportTests/CodexConfigurationTests.swift",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "dc7a58b6a82b3f189ea1436c6be152c134f49f63",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Tests/MagicUIAcceptance/Acceptance.swift",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "06da78e4de152e756185c79244520a4893753a23",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Tests/ReleaseTools/test_release.py",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "6df0e80c052c7a0f2e51955b03609066f5ed7475",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Vendor/ffmpeg/README.md",
+    "status": "完全一致",
+    "upstream_blob": "996d7b3d0cd98ae1c54dd8553d9bcced902b8a79",
+    "fork_blob": "996d7b3d0cd98ae1c54dd8553d9bcced902b8a79",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Vendor/ffmpeg/VERSION",
+    "status": "完全一致",
+    "upstream_blob": "28a2186428bce031c24134633c4ab80a86f11668",
+    "fork_blob": "28a2186428bce031c24134633c4ab80a86f11668",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "Vendor/ffmpeg/ffmpeg",
+    "status": "完全一致",
+    "upstream_blob": "b4c338b17cadf393eeb2240a304dff35a054fb5f",
+    "fork_blob": "b4c338b17cadf393eeb2240a304dff35a054fb5f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "appcast.xml",
+    "status": "完全一致",
+    "upstream_blob": "57f77440081d2f652523b5fdb64741eb629372dd",
+    "fork_blob": "57f77440081d2f652523b5fdb64741eb629372dd",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/accent-mock.html",
+    "status": "完全一致",
+    "upstream_blob": "377147a29fb363fd78a326610498c7b16d97cf28",
+    "fork_blob": "377147a29fb363fd78a326610498c7b16d97cf28",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/accent-mock.png",
+    "status": "完全一致",
+    "upstream_blob": "cfbdb30f07261f00cc3ba4f39a583ba84baafd80",
+    "fork_blob": "cfbdb30f07261f00cc3ba4f39a583ba84baafd80",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/clip-colours-mock.html",
+    "status": "完全一致",
+    "upstream_blob": "e3468c2376a69d76c0ae2e3c606fd36f5023017f",
+    "fork_blob": "e3468c2376a69d76c0ae2e3c606fd36f5023017f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/clip-colours-mock.png",
+    "status": "完全一致",
+    "upstream_blob": "544cae3eee8256dab856aa02153f7a241f92e49e",
+    "fork_blob": "544cae3eee8256dab856aa02153f7a241f92e49e",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/first-launch-mock.html",
+    "status": "完全一致",
+    "upstream_blob": "b986343713850536f64d89f35f2ab260e9c4b3e8",
+    "fork_blob": "b986343713850536f64d89f35f2ab260e9c4b3e8",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/first-launch-mock.png",
+    "status": "完全一致",
+    "upstream_blob": "19807c6959136cce07a9622f0ae25135ec7a71ac",
+    "fork_blob": "19807c6959136cce07a9622f0ae25135ec7a71ac",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/fit-look.swift",
+    "status": "完全一致",
+    "upstream_blob": "fff7cb569bd1ab9035bceec39775568736ab38d6",
+    "fork_blob": "fff7cb569bd1ab9035bceec39775568736ab38d6",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/looks-mock.swift",
+    "status": "完全一致",
+    "upstream_blob": "aabd6ba2e5928bd6f7318860c58eacbb5a6286b5",
+    "fork_blob": "aabd6ba2e5928bd6f7318860c58eacbb5a6286b5",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/markers-mock.html",
+    "status": "完全一致",
+    "upstream_blob": "6adaf3eb9075aa5470d9a44ae7b12f376073897b",
+    "fork_blob": "6adaf3eb9075aa5470d9a44ae7b12f376073897b",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/markers-mock.png",
+    "status": "完全一致",
+    "upstream_blob": "64232d12ea7ee899f8f948a860e4afb99a97da05",
+    "fork_blob": "64232d12ea7ee899f8f948a860e4afb99a97da05",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/polish-mock.html",
+    "status": "完全一致",
+    "upstream_blob": "b668044ef57d4743a1f8b2112a4de34e03205a6f",
+    "fork_blob": "b668044ef57d4743a1f8b2112a4de34e03205a6f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/polish-mock.png",
+    "status": "完全一致",
+    "upstream_blob": "d9061b68b59459c7684482e6331b3819d3a2b9e5",
+    "fork_blob": "d9061b68b59459c7684482e6331b3819d3a2b9e5",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/redesign-mock.html",
+    "status": "完全一致",
+    "upstream_blob": "e43d09539e62cbe2d3d9ce5a59bbe144b5ce5a72",
+    "fork_blob": "e43d09539e62cbe2d3d9ce5a59bbe144b5ce5a72",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/redesign-mock.png",
+    "status": "完全一致",
+    "upstream_blob": "892276281c0c5858d6073fe2a59e9c949a326237",
+    "fork_blob": "892276281c0c5858d6073fe2a59e9c949a326237",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/waveform-mock-3way.png",
+    "status": "完全一致",
+    "upstream_blob": "777e81005ff808af62a492abaef2ea34c00afad7",
+    "fork_blob": "777e81005ff808af62a492abaef2ea34c00afad7",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "design/waveform-mock.png",
+    "status": "完全一致",
+    "upstream_blob": "b68b990989ca1241396d564612a062f5156f9293",
+    "fork_blob": "b68b990989ca1241396d564612a062f5156f9293",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "docs/icon.png",
+    "status": "完全一致",
+    "upstream_blob": "2df95915a5d5014f697cc4ec62fa9abb6378bc70",
+    "fork_blob": "2df95915a5d5014f697cc4ec62fa9abb6378bc70",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "docs/magic-ui-acceptance.md",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "dc7d1a1e8e33b45434a43a543b655a6f59d13d1c",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "docs/relay-icon-artwork.png",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "73384c228451b4240def7859bad6dddfd94ea6c9",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "docs/relay-icon.png",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "e48dd12416098f51bd61b35030f16cd44019159d",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "docs/release-operations.md",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "f9104cf8bab62ef21b1599495bb3baa78a30547c",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "docs/releases/relay-v1.2.9-1.md",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "312db70b2ef8958b2401c36793e1a7e0b4a9f687",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "docs/screenshot.webp",
+    "status": "完全一致",
+    "upstream_blob": "d42457ce08194ffdc553829308bfe59661d9bfbf",
+    "fork_blob": "d42457ce08194ffdc553829308bfe59661d9bfbf",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/ExportOptions.plist",
+    "status": "完全一致",
+    "upstream_blob": "d30635740ab1712a51bfbb6271938d6cc8faad3f",
+    "fork_blob": "d30635740ab1712a51bfbb6271938d6cc8faad3f",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/archive-acceptance.py",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "ce2bc641af1881b45c8bd5ec491aaeae551170ce",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/build-ffmpeg.sh",
+    "status": "完全一致",
+    "upstream_blob": "578bb13a3582ea6d5962e9f1970d2022bb9d1e51",
+    "fork_blob": "578bb13a3582ea6d5962e9f1970d2022bb9d1e51",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/build-relay.sh",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "972b5da7641fe2ca97afb745eef3938c1e8b2cac",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/dmg/background.png",
+    "status": "完全一致",
+    "upstream_blob": "7f8ad5af075dc34ce89c8a983e7a1a46a0addd2a",
+    "fork_blob": "7f8ad5af075dc34ce89c8a983e7a1a46a0addd2a",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/dmg/background@2x.png",
+    "status": "完全一致",
+    "upstream_blob": "97c7310ef0cc9e27c7a5169a364c83a2e5be3e10",
+    "fork_blob": "97c7310ef0cc9e27c7a5169a364c83a2e5be3e10",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/make-icon.sh",
+    "status": "完全一致",
+    "upstream_blob": "84f103e53e3166bd4873a12d82099094b10f1d73",
+    "fork_blob": "84f103e53e3166bd4873a12d82099094b10f1d73",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/make-icon.swift",
+    "status": "完全一致",
+    "upstream_blob": "01513d1b3f04de1526df6cc8ca51b2dfadc77c51",
+    "fork_blob": "01513d1b3f04de1526df6cc8ca51b2dfadc77c51",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/make-test-clip.swift",
+    "status": "完全一致",
+    "upstream_blob": "1382457a7cba3a6d9fa9dd0e5a7870120d4b6a90",
+    "fork_blob": "1382457a7cba3a6d9fa9dd0e5a7870120d4b6a90",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/publish-relay.py",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "b57ad709b429f9ff5f34e0dacead064e8187b4dd",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/publish.sh",
+    "status": "已修改",
+    "upstream_blob": "5173c385a172fa5b5c476e573852b6109a956089",
+    "fork_blob": "efd90ec37a7d47e8e908a5396028e11121e245d6",
+    "line_sequence_similarity": "5.1%"
+  },
+  {
+    "path": "scripts/release.sh",
+    "status": "已修改",
+    "upstream_blob": "f7ec27fe4057e6a236fe229b4d7087b53f4d7c4f",
+    "fork_blob": "2dff206c870d14473367f563439db13e671bd997",
+    "line_sequence_similarity": "6.5%"
+  },
+  {
+    "path": "scripts/test-magic-ui.py",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "a9e233b84429a1e56f8a8282f9dadad3e8411d69",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/validate-release.sh",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "f92ec914e5e0cfa43a611d9f83d41fe36d7ee74d",
+    "line_sequence_similarity": "—"
+  },
+  {
+    "path": "scripts/verify-relay.sh",
+    "status": "本分支新增",
+    "upstream_blob": null,
+    "fork_blob": "b6b811dc3c6e58b78d71df0de9bbdc6249a6d95b",
+    "line_sequence_similarity": "—"
+  }
+]

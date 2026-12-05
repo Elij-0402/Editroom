@@ -95,7 +95,7 @@ struct MagicPopover: View {
                 }
             } else if kind == .claude, connections.states[.claude] == .waiting {
                 Centered(logo: AppLogo(kind: kind, size: 36), title: "Finish in the Claude app",
-                         text: "Claude is asking whether to add Editroom. Click Install there and this updates by itself.") {
+                         text: "Claude is asking whether to add ZXQ Cut. Click Install there and this updates by itself.") {
                     HStack(spacing: 8) {
                         PillButton(title: "Cancel", prominent: false) {
                             connecting = nil
@@ -335,11 +335,11 @@ struct AppLogo: View {
             Image(nsImage: icon).resizable().interpolation(.high).frame(width: size, height: size)
         } else {
             RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-                .fill(kind == .claude ? Color(hex: 0xD97757) : Color(hex: 0xF2F2F0))
+                .fill(Theme.field)
                 .frame(width: size, height: size)
-                .overlay(Image(systemName: kind == .claude ? "asterisk" : "circle.dashed")
+                .overlay(Image(systemName: kind == .claude ? "bubble.left.and.bubble.right" : "terminal")
                     .font(.system(size: size * 0.5, weight: .bold))
-                    .foregroundStyle(kind == .claude ? .white : .black))
+                    .foregroundStyle(Theme.textDim))
         }
     }
 }

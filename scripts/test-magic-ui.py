@@ -36,10 +36,14 @@ def run(command, log, **kwargs):
 
 
 def main():
+    if not os.environ.get("DEVELOPER_DIR") and Path("/Applications/Xcode.app/Contents/Developer").exists():
+        os.environ["DEVELOPER_DIR"] = "/Applications/Xcode.app/Contents/Developer"
     RESULTS.mkdir(parents=True, exist_ok=True)
+    run(["swift", str(ROOT / "scripts/make-brand.swift"), str(ROOT), "--demo-only"],
+        RESULTS / "demo-media.log", cwd=ROOT, timeout=120)
     for stale in [RESULTS / "results.json", RESULTS / "tests.log", *RESULTS.glob("*.png")]:
         stale.unlink(missing_ok=True)
-    for relative in ["Editroom", "Editroom.xcodeproj", "Vendor", "Info.plist", "Package.swift", "Package.resolved"]:
+    for relative in ["Editroom", "Editroom.xcodeproj", "Vendor", "Info.plist", "Package.swift", "Package.resolved", "Licenses"]:
         copy_source(Path(relative))
     harness = ROOT / "Tests" / "MagicUIAcceptance" / "Acceptance.swift"
     shutil.copy2(harness, SOURCE / "Editroom" / "App" / "MagicUIAcceptance.swift")
@@ -66,12 +70,13 @@ def main():
          "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=NO",
          "PRODUCT_BUNDLE_IDENTIFIER=io.github.elij0402.EditroomRelay.UIAcceptance", "build"],
         RESULTS / "build.log", cwd=ROOT, timeout=1200)
-    executable = BUILD / "derived/Build/Products/Release/Editroom Relay.app/Contents/MacOS/Editroom Relay"
+    executable = BUILD / "derived/Build/Products/Release/ZXQ Cut.app/Contents/MacOS/ZXQ Cut"
     environment = os.environ.copy()
     environment["EDITROOM_UI_ACCEPTANCE_DIR"] = str(RESULTS)
     # Use Codex's supported configuration override for this child process only.
     # No user config, credentials, global environment or real CLI is changed.
     environment["CODEX_HOME"] = str(RESULTS / "fixtures" / ".codex")
+    environment["ZXQ_BRAND_MEDIA"] = str(ROOT / "build/brand-media")
     run([str(executable), "--magic-ui-acceptance", "--open"], RESULTS / "tests.log",
         cwd=ROOT, env=environment, timeout=120)
     print((RESULTS / "tests.log").read_text())

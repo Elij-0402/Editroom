@@ -65,7 +65,7 @@ final class CodexConfigurationTests: XCTestCase {
         XCTAssertEqual(generated["model_providers"]?.table?.count, 1)
         XCTAssertEqual(generated["model_providers"]?.table?["relay.with.dots"]?.table?["experimental_bearer_token"]?.string, "fixture-secret")
         XCTAssertEqual(generated["mcp_servers"]?.table?.count, 1)
-        XCTAssertEqual(generated["mcp_servers"]?.table?["editroom"]?.table?["url"]?.string, "http://127.0.0.1:1234/mcp?draft=fixture")
+        XCTAssertEqual(generated["mcp_servers"]?.table?[ProductIdentity.mcpName]?.table?["url"]?.string, "http://127.0.0.1:1234/mcp?draft=fixture")
         XCTAssertNil(generated["hooks"])
         XCTAssertNil(generated["developer_instructions"])
         XCTAssertEqual(generated["model_catalog_json"]?.string, home.appendingPathComponent("catalog.json").path)

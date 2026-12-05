@@ -1,0 +1,205 @@
+[
+  {
+    "body": "- Improved timeline playback reliability during long editing sessions\n- Polished the app update installation prompt",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.8",
+    "name": "Editroom 1.2.8",
+    "published_at": "2026-12-04T21:56:03Z",
+    "tag_name": "v1.2.8"
+  },
+  {
+    "body": "- Improved reliability and memory usage on long, high-resolution exports\n- Exports now detect encoder stalls and report an error instead of hanging indefinitely",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.7",
+    "name": "Editroom 1.2.7",
+    "published_at": "2026-12-04T17:13:34Z",
+    "tag_name": "v1.2.7"
+  },
+  {
+    "body": "- Fixed positive +dB track and clip volume boosts being clamped during playback, scrubbing, loudness analysis, and export\n- Bottom timeline zoom bar now anchors to the playhead when visible, and zooms per-edge without snapping when off-screen\n- Cancelling an export now shows a muted \"Cancelled\" toolbar pill that auto-dismisses after 4 seconds\n- Export popover list now shows newest exports at the top\n- Styled update status and error dialogs to match Editroom's native dark UI",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.6",
+    "name": "Editroom 1.2.6",
+    "published_at": "2026-12-03T02:26:46Z",
+    "tag_name": "v1.2.6"
+  },
+  {
+    "body": "- Fixed opening audio frames getting clipped when pressing Play after pausing or scrubbing, including on Apple Studio Display and external speakers\n- Fixed the playhead and viewer briefly jumping back when jumping to a cut (Up/Down) and immediately pressing Play\n- Improved audio/video start synchronization so picture and sound launch together cleanly on busy timelines",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.5",
+    "name": "Editroom 1.2.5",
+    "published_at": "2026-12-02T01:53:07Z",
+    "tag_name": "v1.2.5"
+  },
+  {
+    "body": "- Instant audio playback when pressing Play (pre-primed while paused)\n- Opening a project now fits the entire timeline in view\n- Fixed a rare viewer freeze when starting playback after hovering media thumbnails\n- Fixed live trim release briefly flashing an earlier clip instead of the current playhead frame",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.4",
+    "name": "Editroom 1.2.4",
+    "published_at": "2026-12-01T23:37:42Z",
+    "tag_name": "v1.2.4"
+  },
+  {
+    "body": "- Fixed a brief 1-frame flash of a deleted clip in the viewer when skimming an empty timeline",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.3",
+    "name": "Editroom 1.2.3",
+    "published_at": "2026-12-01T17:12:18Z",
+    "tag_name": "v1.2.3"
+  },
+  {
+    "body": "- Smoother, flicker-free keyframe handle dragging with instant viewer snap-back on release",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.2",
+    "name": "Editroom 1.2.2",
+    "published_at": "2026-12-01T04:04:35Z",
+    "tag_name": "v1.2.2"
+  },
+  {
+    "body": "- Opt-in FCPXML 1.10 timeline export for Final Cut Pro and DaVinci Resolve (enable in Settings › General › Export)\n- Fixed brief audio dropouts when moving clips vertically between tracks or creating/undoing tracks during live playback",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2.1",
+    "name": "Editroom 1.2.1",
+    "published_at": "2026-11-30T23:56:54Z",
+    "tag_name": "v1.2.1"
+  },
+  {
+    "body": "- Transform animation: animate X and Y position (pan/dolly) with Smooth or Linear curves and MCP support (#15), plus From/To fields and axis-locked dots across Speed, Scale, X, and Y.\n- Faster playback & live editing: instant play/pause, smoother 4K HDR and multi-track moves, instant mute/solo/volume, and background autosave.\n- Sticky trim: highlights the blocking clip edge in red when another track stops a trim.\n- Fixes: viewer flicker while trimming during playback, V2 color grades bleeding onto lower tracks, Reset on focused Inspector fields, and frame extraction hangs (#28).",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.2",
+    "name": "Editroom 1.2",
+    "published_at": "2026-11-30T21:59:26Z",
+    "tag_name": "v1.2"
+  },
+  {
+    "body": "- Voice Isolation: remove background noise from voices.\n- Levels: new Midtones slider.\n- File menu: simpler New and Close.\n- Fixes: exports cut short, and clip volumes drifting.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.1.6",
+    "name": "Editroom 1.1.6",
+    "published_at": "2026-11-30T02:26:32Z",
+    "tag_name": "v1.1.6"
+  },
+  {
+    "body": "- Export: loudness targets now hit their mark, with a limiter keeping peaks under −1 dB, like Premiere.\n- Levels: drag the black and white lines on the graph.\n- Copy and paste: ⌘⇧C and ⌘⇧V copy and paste a clip's grade.\n- Magic: when your Claude or ChatGPT sign-in expires, sign in again right from Editroom.\n- Fixes: a crash adding some dissolves, .cube LUTs that wouldn't load, and a frame flash after pausing.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.1.5",
+    "name": "Editroom 1.1.5",
+    "published_at": "2026-11-29T21:33:17Z",
+    "tag_name": "v1.1.5"
+  },
+  {
+    "body": "- Effects: Color, Hue/Saturation, Levels, Mask and Green Screen, added from the + in the Inspector to one clip or several.\n- Copy and paste: ⌥⌘C and ⌥⌘V copy a clip's properties; Copy Grade copies its Color, Hue/Saturation and Levels.\n- Transitions: add them to several clips at once, drag their edges to change length, and the sound crossfades too.\n- Transitions: dissolves trim the incoming clip to make room when there isn't enough footage, like Final Cut.\n- Fixes: a keyframe diamond, ⋯ menus in the Inspector, and steadier speed edits.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.1.4",
+    "name": "Editroom 1.1.4",
+    "published_at": "2026-11-29T05:26:06Z",
+    "tag_name": "v1.1.4"
+  },
+  {
+    "body": "- Titles: outline and drop shadow, a cleaner Text section, and Helvetica as the default font.\n- Magic: fixed Claude not editing when Claude Code is set to plan mode.\n- Playback: fixed the viewer sometimes freezing after jumping around the timeline while playing.\n- Captions: they now show as soon as a project opens, and the caption field shows when you're typing in it.\n- Alerts: clicking outside an alert no longer beeps.\n- Settings: ⌘W closes Settings, and ChatGPT now comes first in Settings › Magic.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.1.3",
+    "name": "Editroom 1.1.3",
+    "published_at": "2026-11-28T19:24:05Z",
+    "tag_name": "v1.1.3"
+  },
+  {
+    "body": "- Magic: type @folder: to point Magic, Claude or ChatGPT at a folder in Media. Add :only to leave out the folders inside it.\n- Magic: picking from the @ list now closes it.\n- Viewer: small display fix when Magic starts.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.1.2",
+    "name": "Editroom 1.1.2",
+    "published_at": "2026-11-28T00:03:54Z",
+    "tag_name": "v1.1.2"
+  },
+  {
+    "body": "- Tabs: ⌘W on the only tab now closes its project and leaves an empty Untitled tab.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.1.1",
+    "name": "Editroom 1.1.1",
+    "published_at": "2026-11-27T22:47:31Z",
+    "tag_name": "v1.1.1"
+  },
+  {
+    "body": "- Tabs: open several projects in one window. ⌘T opens a new tab, ⌘W closes one, and ⇧⌘[ / ⇧⌘] switch between them.\n- Copy and paste: clips pasted into another project bring their media with them.\n- HDR: projects can now be HDR, keeping bright highlights in the viewer and in exports. Turn it on in the Dynamic range section of the Inspector.\n- Shortcuts: Add Text is now ⌃T, and File > New opens a new tab.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.1",
+    "name": "Editroom 1.1",
+    "published_at": "2026-11-27T22:34:03Z",
+    "tag_name": "v1.1"
+  },
+  {
+    "body": "- Grade: brightness for shadows, midtones and highlights, and an eye to switch a clip's grade off and on.\n- Transcription: choose the speech language in Settings › General, and you're told when a language can't be transcribed.\n- Timeline: Option-dragging a clip to copy it now snaps to the original.\n- Smoother with big projects: importing lots of media at once no longer slows playback and export.\n- Settings and captions: tidier layout, with section titles that scroll and matching eye toggles.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.12",
+    "name": "Editroom 1.0.12",
+    "published_at": "2026-11-27T17:09:26Z",
+    "tag_name": "v1.0.12"
+  },
+  {
+    "body": "- Fixed Editroom opening on its own when ChatGPT or Claude is running.\n- Viewer: square corners to match exports.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.11",
+    "name": "Editroom 1.0.11",
+    "published_at": "2026-11-27T01:39:54Z",
+    "tag_name": "v1.0.11"
+  },
+  {
+    "body": "- Fixed audio playback bug when using Bluetooth headphones.\n- Fixed timeline bugs when moving clips with linked audio.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.10",
+    "name": "Editroom 1.0.10",
+    "published_at": "2026-11-26T19:32:04Z",
+    "tag_name": "v1.0.10"
+  },
+  {
+    "body": "- Minor bug fixes: dragging newly imported media now always registers, and the Match the sequence alert is consistent with the app's other alerts.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.9",
+    "name": "Editroom 1.0.9",
+    "published_at": "2026-11-26T16:48:22Z",
+    "tag_name": "v1.0.9"
+  },
+  {
+    "body": "- MKV files: sound now plays for MKVs with Vorbis, DTS or Dolby TrueHD audio.\n- Alerts: improved alert dialogs.\n- AI apps: ChatGPT and Claude no longer open Editroom when they start up.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.8",
+    "name": "Editroom 1.0.8",
+    "published_at": "2026-11-26T15:45:57Z",
+    "tag_name": "v1.0.8"
+  },
+  {
+    "body": "- Apple Photos App: drag videos straight in from Photos.\n- iPhone HDR: clips now look as they do in macOS, no longer blown out.\n- Smoother playback: no flicker or stutter when editing clips while playing.\n- Reveal in Media: Shift-F finds a timeline clip's file in Media.\n- Replaced files: a file swapped or saved over with the same name is picked up.\n- Fixes: Command-A and Delete on the timeline, vertical-to-wide switching, and no beep from the Match the sequence alert.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.7",
+    "name": "Editroom 1.0.7",
+    "published_at": "2026-11-26T05:08:50Z",
+    "tag_name": "v1.0.7"
+  },
+  {
+    "body": "- Sharper exports: exporting bigger than your sequence (like 1080p to 4K) now upscales with Apple's MetalFX instead of stretching.\n- One Audio menu in Export: choose No audio, As mixed, or a loudness target in one place.\n- Linked folders: files you delete in Finder leave Media too, unless they're on your timeline.\n- Smoother Media: click empty space to deselect, and improved drag and drop import animation.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.6",
+    "name": "Editroom 1.0.6",
+    "published_at": "2026-11-26T00:11:25Z",
+    "tag_name": "v1.0.6"
+  },
+  {
+    "body": "- Drop folders on Editroom's Dock icon to add them to Media.\n- Imports are selected and scrolled into view, and dragging over the window lights up Media.\n- Fixes: no window blink on Dock icon drops, and the Media search no longer takes focus at launch.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.5",
+    "name": "Editroom 1.0.5",
+    "published_at": "2026-11-25T19:40:40Z",
+    "tag_name": "v1.0.5"
+  },
+  {
+    "body": "- Folders: drag a folder into Media (or pick one in Import) and it stays in sync with the folder on your Mac. New files show up, renamed or moved files are followed, and double-click opens a folder.\n- Zoom with AI: Magic, Claude and ChatGPT can now add the animated zooms from Transform › Scale. Try \"@selected push in\".\n- Connect another AI app: Settings › Magic has a prompt you can paste into any other AI app to connect it to Editroom.\n- Fixes: Chinese, Japanese and other input methods now work in the Magic prompt.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.4",
+    "name": "Editroom 1.0.4",
+    "published_at": "2026-11-25T18:54:40Z",
+    "tag_name": "v1.0.4"
+  },
+  {
+    "body": "- Animated Zooms: turn on the button in Transform › Scale to zoom in, out, or in and back out over a clip, easing in or at a steady pace. Great for screen recordings.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.3",
+    "name": "Editroom 1.0.3",
+    "published_at": "2026-11-25T06:33:59Z",
+    "tag_name": "v1.0.3"
+  },
+  {
+    "body": "- Ripple Trim: press Q to trim a clip from its start to the playhead, or W from the playhead to its end. The gap closes on its own.",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.2",
+    "name": "Editroom 1.0.2",
+    "published_at": "2026-11-24T17:13:38Z",
+    "tag_name": "v1.0.2"
+  },
+  {
+    "body": "- Clips no longer flash red while a project opens",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0.1",
+    "name": "Editroom 1.0.1",
+    "published_at": "2026-11-24T15:15:13Z",
+    "tag_name": "v1.0.1"
+  },
+  {
+    "body": "- The first release of Editroom: a fast, free video editor for Mac\n- Color grading with LUTs and looks, including HDR and Log footage\n- Speed ramps, transitions and fades\n- Auto captions, timed word by word, that follow your edit\n- Search your footage by what's said or what's in the shot\n- Magic: edit by asking, on this Mac or with Claude and ChatGPT\n- Built-in MCP server, so AI apps can edit with you\n- Export any shape, at the right loudness",
+    "html_url": "https://github.com/robbietilton/Editroom/releases/tag/v1.0",
+    "name": "Editroom 1.0",
+    "published_at": "2026-11-24T14:54:57Z",
+    "tag_name": "v1.0"
+  }
+]

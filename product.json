@@ -1,0 +1,8 @@
+{
+  "name": "ZXQ Cut",
+  "repository": "Elij-0402/ZXQ-Cut",
+  "bundle_id": "io.github.elij0402.EditroomRelay",
+  "mcp_name": "zxq_cut",
+  "asset_prefix": "ZXQ-Cut-macOS-arm64",
+  "tag_prefix": "zxq-cut-v"
+}

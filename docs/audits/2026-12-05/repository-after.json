@@ -1,0 +1,44 @@
+{
+  "full_name": "Elij-0402/ZXQ-Cut",
+  "html_url": "https://github.com/Elij-0402/ZXQ-Cut",
+  "description": "Independent Editroom derivative for macOS, with CC Switch provider selection and verifiable releases.",
+  "topics": [
+    "cc-switch",
+    "claude",
+    "codex",
+    "macos",
+    "mcp",
+    "swift",
+    "swiftui",
+    "video-editor",
+    "zxq-cut"
+  ],
+  "homepage": "",
+  "default_branch": "main",
+  "fork": true,
+  "parent": "robbietilton/Editroom",
+  "tag_protection": {
+    "name": "Protect published ZXQ Cut and Relay tags",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/tags/relay-v*",
+          "refs/tags/zxq-cut-v*"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "update",
+        "parameters": {
+          "update_allows_fetch_and_merge": false
+        }
+      },
+      {
+        "type": "deletion"
+      }
+    ]
+  }
+}

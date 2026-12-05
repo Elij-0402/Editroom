@@ -13,8 +13,9 @@ def gh(*args):
     return subprocess.check_output(['gh', *args], text=True)
 
 
-ASSET_NAMES = ['Editroom-Relay-macOS-arm64.dmg', 'Editroom-Relay-macOS-arm64.zip',
-               'build-info.json', 'acceptance-evidence.zip', 'SHA256SUMS.txt']
+ASSET_NAMES = ['ZXQ-Cut-macOS-arm64.dmg', 'ZXQ-Cut-macOS-arm64.zip',
+               'build-info.json', 'acceptance-evidence.zip', 'ZXQ-Cut-licenses.zip',
+               'ffmpeg-9.1-corresponding-source.tar.gz', 'SHA256SUMS.txt']
 
 
 def verify_files(folder):
@@ -40,17 +41,19 @@ def verify_files(folder):
 def main():
     repo = os.environ['GH_REPO']
     tag = os.environ['RELEASE_TAG']
-    if repo != 'Elij-0402/Editroom' or not re.fullmatch(r'relay-v\d+\.\d+\.\d+-[1-9]\d*', tag):
+    if repo != 'Elij-0402/ZXQ-Cut' or not re.fullmatch(r'zxq-cut-v\d+\.\d+\.\d+-[1-9]\d*', tag):
         raise SystemExit('Unexpected repository or release tag')
     root = Path(__file__).resolve().parents[1]
     dist = root / 'dist'
     names = ASSET_NAMES
     verify_files(dist)
     metadata = json.loads((dist / 'build-info.json').read_text())
+    if metadata.get('source_dirty') is not False:
+        raise SystemExit('Refusing to publish an uncommitted or unverifiable build')
     revision = gh('api', f'repos/{repo}/commits/{tag}', '--jq', '.sha').strip()
     if metadata['source_commit'] != revision:
         raise SystemExit('Package source differs from release tag')
-    if tag.split('-')[1] != 'v' + metadata['version']:
+    if re.fullmatch(r'zxq-cut-v(\d+\.\d+\.\d+)-[1-9]\d*', tag).group(1) != metadata['version']:
         raise SystemExit('Package version differs from release tag')
     notes = root / f'docs/releases/{tag}.md'
     if not notes.is_file():
@@ -73,7 +76,7 @@ def main():
         return
     if release is None:
         gh('release', 'create', tag, '--repo', repo, '--verify-tag', '--draft',
-           '--title', f"Editroom Relay {metadata['version']} · CC Switch 独立入口", '--notes-file', str(notes))
+           '--title', f"ZXQ Cut {metadata['version']} · 独立品牌与许可完整分发", '--notes-file', str(notes))
     # Only an unpublished draft may replace assets after a partial upload failure.
     gh('release', 'upload', tag, '--repo', repo, '--clobber', *(str(dist / name) for name in names))
     uploaded = json.loads(gh('api', f'repos/{repo}/releases/tags/{tag}'))

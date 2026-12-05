@@ -25,7 +25,7 @@ enum MediaDownload {
             throw Failure(message: "Use an https link to the audio file.")
         }
         var request = URLRequest(url: url, timeoutInterval: 120)
-        request.setValue("Editroom", forHTTPHeaderField: "User-Agent")
+        request.setValue("ZXQ-Cut", forHTTPHeaderField: "User-Agent")
         let (temp, response): (URL, URLResponse)
         do {
             (temp, response) = try await URLSession.shared.download(for: request)
@@ -77,7 +77,7 @@ enum MediaDownload {
         let length = (try? await asset.load(.duration)).map(CMTimeGetSeconds) ?? 0
         guard !tracks.isEmpty, length >= 1 else {
             try? fm.removeItem(at: dest)
-            throw Failure(message: "That file isn't audio Editroom can play. Find the direct link to an .mp3 or .wav.")
+            throw Failure(message: "That file isn't audio ZXQ Cut can play. Find the direct link to an .mp3 or .wav.")
         }
 
         // Where it came from, for the person (and anyone who asks later).

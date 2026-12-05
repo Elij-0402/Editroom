@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-RELEASE_TAG="${1:?Usage: validate-release.sh relay-vVERSION-N}"
-[[ "$RELEASE_TAG" =~ ^relay-v[0-9]+\.[0-9]+\.[0-9]+-[1-9][0-9]*$ ]] || {
-  echo 'Invalid Relay release tag.' >&2
+RELEASE_TAG="${1:?Usage: validate-release.sh zxq-cut-vVERSION-N}"
+[[ "$RELEASE_TAG" =~ ^zxq-cut-v[0-9]+\.[0-9]+\.[0-9]+-[1-9][0-9]*$ ]] || {
+  echo 'Invalid ZXQ Cut release tag.' >&2
   exit 1
 }
 git check-ref-format "refs/tags/$RELEASE_TAG"
@@ -18,7 +18,7 @@ from pathlib import Path
 import re
 import sys
 
-version = re.fullmatch(r'relay-v(\d+\.\d+\.\d+)-[1-9]\d*', sys.argv[1]).group(1)
+version = re.fullmatch(r'zxq-cut-v(\d+\.\d+\.\d+)-[1-9]\d*', sys.argv[1]).group(1)
 project = Path('Editroom.xcodeproj/project.pbxproj').read_text()
 versions = re.findall(r'MARKETING_VERSION = ([^;]+);', project)
 assert versions and set(versions) == {version}, 'Tag and application version differ'

@@ -1,10 +1,10 @@
 import AppKit
+import CodexSupport
 import Combine
 import Sparkle
 
-/// Software updates through Sparkle, the same as Compositor's: the feed is appcast.xml on main (SUFeedURL in
-/// Info.plist), each update is signed with the key whose public half is SUPublicEDKey, and an update found is
-/// offered in UpdateDriver's alert with what's new listed under it. scripts/release.sh and publish.sh make them.
+/// ZXQ Cut opens its own release page. The inherited Sparkle integration remains
+/// dormant in this distribution until an independently configured update feed exists.
 @MainActor
 final class Updates: ObservableObject {
     static let shared = Updates()
@@ -38,7 +38,7 @@ final class Updates: ObservableObject {
 
     func check() {
         if Bundle.main.object(forInfoDictionaryKey: "EditroomRelayBuild") as? Bool == true {
-            NSWorkspace.shared.open(URL(string: "https://github.com/Elij-0402/Editroom/releases")!)
+            NSWorkspace.shared.open(ProductIdentity.releasesURL)
         } else { updater?.checkForUpdates() }
     }
 

@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import CodexSupport
 
 /// The AI apps Editroom can connect to with one click.
 enum AgentApp: String, CaseIterable, Identifiable {
@@ -35,7 +36,7 @@ enum AgentApp: String, CaseIterable, Identifiable {
 ///
 /// - Claude: Editroom makes a Claude extension (an .mcpb file) and opens it in Claude, which asks the
 ///   person to install it.
-/// - ChatGPT: adds an `[mcp_servers.editroom]` section to Codex's settings (~/.codex/config.toml),
+/// - ChatGPT: adds its own managed `[mcp_servers.zxq_cut]` section to Codex's settings (~/.codex/config.toml),
 ///   used by Codex in the ChatGPT app.
 /// - Claude Code: runs `claude mcp add` for this user.
 ///
@@ -62,7 +63,7 @@ final class AgentConnect: ObservableObject {
 
     static let claudeBundleID = "com.anthropic.claudefordesktop"
     static let chatgptBundleIDs = ["com.openai.codex", "com.openai.chat"]
-    static let editroomBundleID = Bundle.main.bundleIdentifier ?? "com.wonderassembly.Editroom"
+    static let editroomBundleID = Bundle.main.bundleIdentifier ?? ProductIdentity.bundleID
 
     private var watch: Timer?
 
@@ -116,7 +117,7 @@ final class AgentConnect: ObservableObject {
                     // Installed already (and only turned off here): nothing more to do.
                     if !claudeExtensionInstalled { try connectClaude() }
                 case .chatgpt: try connectCodex()
-                case .claudeCode: try await runClaudeCLI(["mcp", "add", "--scope", "user", "--transport", "http", "editroom", MCPServer.endpoint])
+                case .claudeCode: try await runClaudeCLI(["mcp", "add", "--scope", "user", "--transport", "http", ProductIdentity.mcpName, MCPServer.endpoint])
                 }
                 if app == .claude, openInClaude, !claudeExtensionInstalled {
                     states[app] = .waiting
@@ -139,7 +140,7 @@ final class AgentConnect: ObservableObject {
                     // Claude keeps its own list of extensions; Editroom stops answering this one.
                     claudeAppOff = true
                 case .chatgpt: try disconnectCodex()
-                case .claudeCode: try await runClaudeCLI(["mcp", "remove", "--scope", "user", "editroom"])
+                case .claudeCode: try await runClaudeCLI(["mcp", "remove", "--scope", "user", ProductIdentity.mcpName])
                 }
                 states[app] = status(of: app)
             } catch {
@@ -158,7 +159,7 @@ final class AgentConnect: ObservableObject {
 
     /// Opens the Claude extension in Claude again (if its install box was closed).
     func reopenClaude() {
-        let file = supportFolder.appendingPathComponent("Editroom.mcpb")
+        let file = supportFolder.appendingPathComponent("ZXQ-Cut.mcpb")
         guard let claude = Self.appURL(Self.claudeBundleID), FileManager.default.fileExists(atPath: file.path) else { return connect(.claude) }
         NSWorkspace.shared.open([file], withApplicationAt: claude, configuration: NSWorkspace.OpenConfiguration())
     }
@@ -190,17 +191,17 @@ final class AgentConnect: ObservableObject {
     /// A small script that starts Editroom's connection program, finding Editroom even if it has moved.
     /// `from` tells Editroom which app is calling (so a disconnected one can be turned away).
     static func launcherScript(from: String = "") -> String {
-        let binary = Bundle.main.executableURL?.path ?? "/Applications/Editroom Relay.app/Contents/MacOS/Editroom Relay"
-        let executableName = Bundle.main.executableURL?.lastPathComponent ?? "Editroom Relay"
+        let binary = Bundle.main.executableURL?.path ?? "/Applications/ZXQ Cut.app/Contents/MacOS/ZXQ Cut"
+        let executableName = Bundle.main.executableURL?.lastPathComponent ?? ProductIdentity.name
         return """
         #!/bin/sh
-        # Starts Editroom's connection for AI apps (Claude, ChatGPT's Codex).
+        # Starts ZXQ Cut's connection for AI apps (Claude, ChatGPT's Codex).
         app=\(shellQuote(binary))
         if [ ! -x "$app" ]; then
           found=$(/usr/bin/mdfind 'kMDItemCFBundleIdentifier == "\(editroomBundleID)"' | /usr/bin/head -n 1)
           [ -n "$found" ] && app="$found/Contents/MacOS/\(executableName)"
         fi
-        [ -x "$app" ] || app="/Applications/Editroom Relay.app/Contents/MacOS/Editroom Relay"
+        [ -x "$app" ] || app="/Applications/ZXQ Cut.app/Contents/MacOS/ZXQ Cut"
         exec "$app" --mcp\(from.isEmpty ? "" : " --from \(from)")
 
         """
@@ -213,7 +214,7 @@ final class AgentConnect: ObservableObject {
     /// Writes the launcher (refreshed every time, in case Editroom moved) and returns its path.
     private func writeLauncher(in folder: URL, from: String = "") throws -> URL {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let url = folder.appendingPathComponent("editroom-mcp")
+        let url = folder.appendingPathComponent("zxq-cut-mcp")
         try Self.launcherScript(from: from).write(to: url, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: url.path)
         return url
@@ -227,13 +228,13 @@ final class AgentConnect: ObservableObject {
         guard !Self.followed, !CommandLine.arguments.contains("--selftest") else { return }
         Self.followed = true
         let fm = FileManager.default
-        var launchers = [(supportFolder.appendingPathComponent("editroom-mcp"), "codex")]
+        var launchers = [(supportFolder.appendingPathComponent("zxq-cut-mcp"), "codex")]
         let extensions = claudeSupport.appendingPathComponent("Claude Extensions", isDirectory: true)
         for item in (try? fm.contentsOfDirectory(at: extensions, includingPropertiesForKeys: nil)) ?? [] {
             if let data = try? Data(contentsOf: item.appendingPathComponent("manifest.json")),
                let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               json["name"] as? String == "editroom" {
-                launchers.append((item.appendingPathComponent("server/editroom-mcp"), "claude-app"))
+               json["name"] as? String == ProductIdentity.mcpName {
+                launchers.append((item.appendingPathComponent("server/zxq-cut-mcp"), "claude-app"))
             }
         }
         for (url, from) in launchers {
@@ -256,13 +257,13 @@ final class AgentConnect: ObservableObject {
             let manifest = item.appendingPathComponent("manifest.json")
             if let data = try? Data(contentsOf: manifest),
                let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-               json["name"] as? String == "editroom" { return true }
+               json["name"] as? String == ProductIdentity.mcpName { return true }
         }
         // Set up by hand in Claude's settings file.
         let config = claudeSupport.appendingPathComponent("claude_desktop_config.json")
         if let data = try? Data(contentsOf: config),
            let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-           (json["mcpServers"] as? [String: Any])?["editroom"] != nil { return true }
+           (json["mcpServers"] as? [String: Any])?[ProductIdentity.mcpName] != nil { return true }
         return false
     }
 
@@ -274,8 +275,15 @@ final class AgentConnect: ObservableObject {
         try? fm.removeItem(at: stage)
         try fm.createDirectory(at: stage.appendingPathComponent("server"), withIntermediateDirectories: true)
         _ = try writeLauncher(in: stage.appendingPathComponent("server"), from: "claude-app")
+        guard let license = Bundle.main.url(forResource: "Editroom-MIT", withExtension: "txt", subdirectory: "Licenses") else {
+            throw ConnectError(message: "The bundled upstream license is missing. Reinstall ZXQ Cut before creating an extension.")
+        }
+        try fm.copyItem(at: license, to: stage.appendingPathComponent("LICENSE"))
+        try "ZXQ Cut is independently maintained by Elij-0402. This launcher and tool descriptions derive from Editroom, copyright (c) 2026 Wonder Assembly LLC, under the included MIT license.\n"
+            .write(to: stage.appendingPathComponent("NOTICE.txt"), atomically: true, encoding: .utf8)
 
-        if let tiff = NSApp?.applicationIconImage?.tiffRepresentation(using: .none, factor: 1),
+        let appIcon = Bundle.main.url(forResource: "AppIcon", withExtension: "icns").flatMap { NSImage(contentsOf: $0) }
+        if let tiff = appIcon?.tiffRepresentation(using: .none, factor: 1),
            let rep = NSBitmapImageRep(data: tiff),
            let png = Self.resized(rep, to: 256).representation(using: .png, properties: [:]) {
             try png.write(to: stage.appendingPathComponent("icon.png"))
@@ -288,26 +296,27 @@ final class AgentConnect: ObservableObject {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
         var manifest: [String: Any] = [
             "manifest_version": "0.3",
-            "name": "editroom",
-            "display_name": "Editroom",
+            "name": ProductIdentity.mcpName,
+            "display_name": ProductIdentity.name,
             "version": Self.semver(version),
-            "description": "Edit your videos in Editroom: cut, trim, arrange, grade, add titles and music.",
-            "long_description": "Lets Claude edit in Editroom, the video editor on your Mac. Claude gets its own cursor in Editroom, so you can watch every edit, and each one can be undone. Editroom opens by itself when Claude needs it.",
-            "author": ["name": "Editroom"],
+            "description": "Edit and arrange video with ZXQ Cut, an independent Editroom derivative.",
+            "long_description": "Connect Claude to ZXQ Cut on your Mac. Follow edits on the timeline and undo changes. Maintained independently by Elij-0402; based on Editroom under the MIT license.",
+            "author": ["name": "Elij-0402"],
+            "license": "MIT",
             "server": [
                 "type": "binary",
-                "entry_point": "server/editroom-mcp",
-                "mcp_config": ["command": "/bin/sh", "args": ["${__dirname}/server/editroom-mcp"]],
+                "entry_point": "server/zxq-cut-mcp",
+                "mcp_config": ["command": "/bin/sh", "args": ["${__dirname}/server/zxq-cut-mcp"]],
             ],
             "tools": tools,
-            "keywords": ["video", "editing", "editroom"],
+            "keywords": ["video", "editing", ProductIdentity.mcpName],
             "compatibility": ["platforms": ["darwin"]],
         ]
         if fm.fileExists(atPath: stage.appendingPathComponent("icon.png").path) { manifest["icon"] = "icon.png" }
         let json = try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
         try json.write(to: stage.appendingPathComponent("manifest.json"))
 
-        let out = supportFolder.appendingPathComponent("Editroom.mcpb")
+        let out = supportFolder.appendingPathComponent("ZXQ-Cut.mcpb")
         try? fm.removeItem(at: out)
         let zip = Process()
         zip.executableURL = URL(fileURLWithPath: "/usr/bin/zip")
@@ -352,56 +361,38 @@ final class AgentConnect: ObservableObject {
 
     var codexHome: URL { home.appendingPathComponent(".codex", isDirectory: true) }
     private var codexConfig: URL { codexHome.appendingPathComponent("config.toml") }
-    private static let codexHeader = "[mcp_servers.editroom]"
-
     var codexConnected: Bool {
         guard let text = try? String(contentsOf: codexConfig, encoding: .utf8) else { return false }
-        return text.components(separatedBy: .newlines).contains { $0.trimmingCharacters(in: .whitespaces) == Self.codexHeader }
-    }
-
-    /// The config with Editroom's section (and any `[mcp_servers.editroom.*]` under it) taken out.
-    /// Every other line is left exactly as it was.
-    static func removingEditroom(from text: String) -> String {
-        var out: [String] = []
-        var skipping = false
-        for line in text.components(separatedBy: "\n") {
-            let t = line.trimmingCharacters(in: .whitespaces)
-            if t.hasPrefix("[") {
-                skipping = t == codexHeader || t.hasPrefix("[mcp_servers.editroom.")
-            }
-            if !skipping { out.append(line) }
-        }
-        // Drop the blank lines left at the end.
-        while let last = out.last, last.trimmingCharacters(in: .whitespaces).isEmpty { out.removeLast() }
-        return out.joined(separator: "\n")
+        return MCPConnectionConfiguration.isConnected(text)
     }
 
     func connectCodex() throws {
         let fm = FileManager.default
         try fm.createDirectory(at: codexHome, withIntermediateDirectories: true)
-        let launcher = try writeLauncher(in: supportFolder, from: "codex")
-        let existing = (try? String(contentsOf: codexConfig, encoding: .utf8)) ?? ""
+        // Read errors must not turn an existing configuration into an empty one.
+        let existing = fm.fileExists(atPath: codexConfig.path)
+            ? try String(contentsOf: codexConfig, encoding: .utf8) : ""
+        let launcher = supportFolder.appendingPathComponent("zxq-cut-mcp")
+        let updated = try MCPConnectionConfiguration.connect(existing, launcher: launcher.path)
         if !existing.isEmpty {
-            // A copy of their settings as they were, just in case.
-            let backup = codexHome.appendingPathComponent("config.toml.before-editroom")
-            if !fm.fileExists(atPath: backup.path) { try existing.write(to: backup, atomically: true, encoding: .utf8) }
+            let backup = codexHome.appendingPathComponent("config.toml.before-zxq-cut")
+            if !fm.fileExists(atPath: backup.path) {
+                try existing.write(to: backup, atomically: true, encoding: .utf8)
+                try fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: backup.path)
+            }
         }
-        var text = Self.removingEditroom(from: existing)
-        if !text.isEmpty { text += "\n\n" }
-        text += """
-        \(Self.codexHeader)
-        command = "/bin/sh"
-        args = [\(Self.tomlString(launcher.path))]
-        startup_timeout_sec = 30
-        tool_timeout_sec = 300
-
-        """
-        try text.write(to: codexConfig, atomically: true, encoding: .utf8)
+        _ = try writeLauncher(in: supportFolder, from: "codex")
+        try updated.write(to: codexConfig, atomically: true, encoding: .utf8)
+        try fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: codexConfig.path)
     }
 
     func disconnectCodex() throws {
-        guard let existing = try? String(contentsOf: codexConfig, encoding: .utf8) else { return }
-        try (Self.removingEditroom(from: existing) + "\n").write(to: codexConfig, atomically: true, encoding: .utf8)
+        guard FileManager.default.fileExists(atPath: codexConfig.path) else { return }
+        let existing = try String(contentsOf: codexConfig, encoding: .utf8)
+        let updated = try MCPConnectionConfiguration.disconnect(existing)
+        guard updated != existing else { return }
+        try updated.write(to: codexConfig, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: codexConfig.path)
     }
 
     static func tomlString(_ s: String) -> String {
@@ -414,7 +405,7 @@ final class AgentConnect: ObservableObject {
         let file = home.appendingPathComponent(".claude.json")
         guard let data = try? Data(contentsOf: file),
               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
-        return (json["mcpServers"] as? [String: Any])?["editroom"] != nil
+        return (json["mcpServers"] as? [String: Any])?[ProductIdentity.mcpName] != nil
     }
 
     /// The `codex` program: the one the ChatGPT app ships, or one installed on its own.
