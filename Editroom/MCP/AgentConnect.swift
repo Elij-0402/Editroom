@@ -184,7 +184,7 @@ final class AgentConnect: ObservableObject {
     // MARK: The program each app starts
 
     private var supportFolder: URL {
-        home.appendingPathComponent("Library/Application Support/Editroom/Agents", isDirectory: true)
+        home.appendingPathComponent("Library/Application Support/Editroom Relay/Agents", isDirectory: true)
     }
 
     /// A small script that starts Editroom's connection program, finding Editroom even if it has moved.

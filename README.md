@@ -14,7 +14,7 @@ Each run gets a private temporary configuration containing the selected provider
 
 ## Downloads and builds
 
-[Downloads](https://github.com/Elij-0402/Editroom/releases) are published as preview releases. **Editroom Relay.app** uses a separate bundle identifier and can coexist with the original app. Upstream automatic updates are disabled; **Check for Updates** opens this fork's releases.
+[Downloads](https://github.com/Elij-0402/Editroom/releases) are published as preview releases. **Editroom Relay.app** uses a separate bundle identifier, recovery/cache folders and MCP port (47921), and can coexist with the original app. Upstream automatic updates are disabled; **Check for Updates** opens this fork's releases.
 
 GitHub Actions builds an Apple silicon DMG and ZIP on pushes to `main`. A `relay-v*` tag publishes a preview release after tests and compilation pass. Builds are ad-hoc signed, **not Apple-notarized**; macOS may require approval in **System Settings → Privacy & Security**. Developer ID signing and notarization are needed for a normal trusted distribution.
 

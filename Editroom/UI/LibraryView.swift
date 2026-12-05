@@ -775,7 +775,7 @@ private struct MediaTitle: View {
 
     var body: some View {
         let trail = tree.trail(folder)
-        let up = trail.count > 1 ? trail[trail.count - 2] : nil
+        let up: String? = trail.count > 1 ? trail[trail.count - 2] : nil
         HStack(spacing: 5) {
             Button {
                 model.mediaSelection = []

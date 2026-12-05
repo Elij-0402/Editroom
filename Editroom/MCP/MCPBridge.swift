@@ -15,7 +15,7 @@ enum MCPBridge {
         var launched = false
         // Which app started this (from its launcher), so Editroom can turn away a disconnected one.
         let args = CommandLine.arguments
-        let from = args.firstIndex(of: "--from").flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
+        let from: String? = args.firstIndex(of: "--from").flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil }
 
         func post(_ line: Data) -> (Data?, Int) {
             var req = URLRequest(url: endpoint)

@@ -215,6 +215,7 @@ struct EditroomApp: App {
     /// The app used to be called Cut and Play. Its settings and its Application Support folder
     /// (recovery file, converted and reversed media) move over once, the first time Editroom runs.
     private static func carryOverFromCutAndPlay() {
+        if Bundle.main.object(forInfoDictionaryKey: "EditroomRelayBuild") as? Bool == true { return }
         let defaults = UserDefaults.standard
         if let id = Bundle.main.bundleIdentifier,
            defaults.persistentDomain(forName: id)?.isEmpty ?? true,
