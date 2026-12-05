@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// The Magic button's popover. A switch (like the timeline's select and cut tools) picks Claude,
-/// ChatGPT or Local. An AI that's ready shows the prompt; one that isn't walks through connecting it
+/// Codex, Local or CC Switch. An AI that's ready shows the prompt; one that isn't walks through connecting it
 /// right here. Disconnecting lives in AI Agents.
 struct MagicPopover: View {
     @ObservedObject var model: EditorModel
@@ -22,34 +22,22 @@ struct MagicPopover: View {
     @State private var connecting: MagicAgent.Kind?
 
     private var hasEdit: Bool { model.project.clips.contains { $0.kind != .audio } }
+    private var selectedTab: MagicPanelTab { MagicPanelTab(agent: ai) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            AITabs(selection: $ai.tab)
-            if ai.tab == .chatgpt {
-                Picker("Connection", selection: $ai.useCodexConfiguration) {
-                    Text("CC Switch / Codex config").tag(true)
-                    Text("Official account").tag(false)
-                }
-                .pickerStyle(.segmented)
-                .padding(.top, 12)
-                .disabled(ai.running)
-                if ai.useCodexConfiguration {
-                    HStack {
-                        Text(ai.codexConfiguration?.providerName ?? "Choose a provider in CC Switch")
-                            .font(.system(size: 11)).foregroundStyle(Theme.textDim)
-                        Spacer()
-                        Button("Refresh") { ai.refreshCodexConfiguration() }
-                            .disabled(ai.running)
-                    }
-                    .padding(.top, 8)
-                }
+            AITabs(ai: ai)
+            if selectedTab == .ccSwitch {
+                providerRow
+                    .padding(.horizontal, 3)
+                    .padding(.vertical, 13)
+                Rectangle().fill(Theme.stroke).frame(height: 1)
             }
             content
-                .padding(.top, 12)
+                .padding(.top, 16)
         }
-        .padding(14)
-        .frame(width: 380)
+        .padding(16)
+        .frame(width: 420)
         .background(Theme.panel)
         .onAppear { connections.refresh(); ai.refreshCodexConfiguration() }
         .onChange(of: ai.available) { _, now in
@@ -57,6 +45,26 @@ struct MagicPopover: View {
                 justConnected = k
                 connecting = nil
             }
+        }
+    }
+
+    private var providerRow: some View {
+        HStack(spacing: 8) {
+            Text("Provider")
+                .font(.system(size: 11))
+                .foregroundStyle(Theme.textDim)
+                .fixedSize()
+            Text(ai.codexConfiguration?.providerName ?? "Select in CC Switch")
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Theme.text)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .help(ai.codexConfiguration?.providerName ?? "Choose a Codex provider in CC Switch, then refresh.")
+            Spacer(minLength: 8)
+            MagicIconButton(symbol: "arrow.clockwise", label: "Refresh CC Switch configuration") {
+                ai.refreshCodexConfiguration()
+            }
+            .disabled(ai.running)
         }
     }
 
@@ -219,48 +227,93 @@ struct MagicPopover: View {
 
 // MARK: Pieces
 
-/// Claude, ChatGPT or Local, in the style of the timeline's select and cut switch.
+/// Presentation only: the two Codex entries keep the existing tab and connection-mode preferences.
+/// History and execution continue to use MagicAgent.Tab.chatgpt for both entries.
+@MainActor
+enum MagicPanelTab: String, CaseIterable, Identifiable {
+    case claude = "Claude", codex = "Codex", local = "Local", ccSwitch = "CC Switch"
+    var id: Self { self }
+
+    init(agent: MagicAgent) {
+        switch agent.tab {
+        case .claude: self = .claude
+        case .chatgpt: self = agent.useCodexConfiguration ? .ccSwitch : .codex
+        case .local: self = .local
+        }
+    }
+
+    /// Just as the old connection picker did, prevent changing Codex mode during a run.
+    func canSelect(useCodexConfiguration: Bool, running: Bool) -> Bool {
+        guard running else { return true }
+        switch self {
+        case .codex: return !useCodexConfiguration
+        case .ccSwitch: return useCodexConfiguration
+        case .claude, .local: return true
+        }
+    }
+
+    func select(on agent: MagicAgent) {
+        guard canSelect(useCodexConfiguration: agent.useCodexConfiguration, running: agent.running) else { return }
+        switch self {
+        case .claude: agent.tab = .claude
+        case .local: agent.tab = .local
+        case .codex, .ccSwitch:
+            let useConfiguration = self == .ccSwitch
+            if agent.useCodexConfiguration != useConfiguration { agent.useCodexConfiguration = useConfiguration }
+            agent.tab = .chatgpt
+        }
+    }
+}
+
+/// Four routes sharing the same tab styling; CC Switch uses Codex's existing provider mode.
 private struct AITabs: View {
-    @Binding var selection: MagicAgent.Tab
+    @ObservedObject var ai: MagicAgent
 
     var body: some View {
         HStack(spacing: 2) {
-            ForEach(MagicAgent.Tab.allCases) { tab in
-                AITab(tab: tab, on: selection == tab) { selection = tab }
+            ForEach(MagicPanelTab.allCases) { tab in
+                AITab(tab: tab, on: MagicPanelTab(agent: ai) == tab) { tab.select(on: ai) }
+                    .disabled(!tab.canSelect(useCodexConfiguration: ai.useCodexConfiguration, running: ai.running))
             }
         }
         .padding(3)
-        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.bg))
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.bg))
     }
 }
 
 private struct AITab: View {
-    let tab: MagicAgent.Tab
+    let tab: MagicPanelTab
     let on: Bool
     let action: () -> Void
     @State private var hovering = false
+    @FocusState private var focused: Bool
+    @Environment(\.isEnabled) private var enabled
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 6) {
-                if let kind = tab.kind {
-                    AppLogo(kind: kind, size: 15).opacity(on ? 1 : 0.8)
-                } else {
-                    // Local runs on Apple Intelligence: Apple's mark, as the other tabs show their maker's.
-                    Image(systemName: "apple.logo").font(.system(size: 12.5, weight: .semibold))
-                        .frame(width: 15, height: 15)
-                        .offset(y: -1.5)
+            HStack(spacing: 5) {
+                switch tab {
+                case .claude, .codex:
+                    AppLogo(kind: tab == .claude ? .claude : .chatgpt, size: 13).opacity(on ? 1 : 0.8)
+                case .local, .ccSwitch:
+                    Image(systemName: tab == .local ? "apple.logo" : "arrow.left.arrow.right")
+                        .font(.system(size: 11, weight: .medium))
+                        .frame(width: 13, height: 13)
                 }
-                Text(tab.name).font(.system(size: 11.5, weight: .semibold))
+                Text(tab.rawValue).font(.system(size: 11.5, weight: .medium)).fixedSize()
             }
-            .foregroundStyle(on || hovering ? Theme.text : Theme.textDim)
+            .foregroundStyle(on || (hovering && enabled) ? Theme.text : Theme.textDim)
             .frame(maxWidth: .infinity)
-            .frame(height: 26)
-            .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(on ? Theme.raised : .clear))
-            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(Theme.ink.opacity(on ? 0.1 : 0)))
+            .frame(height: 29)
+            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(on ? Theme.raised : .clear))
+            .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous)
+                .strokeBorder(Theme.ink.opacity(focused ? 0.5 : on ? 0.1 : 0)))
             .contentShape(Rectangle())
+            .opacity(enabled ? 1 : 0.4)
         }
         .buttonStyle(.plain)
+        .focused($focused)
+        .accessibilityAddTraits(on ? .isSelected : [])
         .onHover { hovering = $0 }
         .animation(.easeOut(duration: 0.12), value: hovering)
     }
@@ -392,7 +445,7 @@ private struct PromptForm: View {
                         if !ai.effort(for: kind).isEmpty { EffortChip(ai: ai, kind: kind) }
                     }
                     PlanNote(text: kind == .chatgpt && ai.useCodexConfiguration
-                             ? "Uses your configured provider · API usage billed by provider"
+                             ? "API usage billed by your provider"
                              : "Uses your \(kind.name) plan")
                 }
                 Spacer()
@@ -441,11 +494,8 @@ private struct IdeasMenu: View {
     @State private var anchor = MenuAnchor()
 
     var body: some View {
-        Button(action: open) { MenuIcon(symbol: "lightbulb") }
-            .buttonStyle(.plain)
-            .fixedSize()
+        MagicIconButton(symbol: "lightbulb", label: "Ideas", action: open)
             .background(AnchorView(anchor: anchor))
-            .help("Ideas")
     }
 
     /// Made by hand like History's, so the two open in exactly the same place.
@@ -475,11 +525,8 @@ private struct HistoryMenu: View {
     @State private var anchor = MenuAnchor()
 
     var body: some View {
-        Button(action: open) { MenuIcon(symbol: "clock.arrow.circlepath") }
-            .buttonStyle(.plain)
-            .fixedSize()
+        MagicIconButton(symbol: "clock.arrow.circlepath", label: "History", action: open)
             .background(AnchorView(anchor: anchor))
-            .help("History")
             .onAppear {
                 // `--magic-history-menu` (testing): opens the menu by itself.
                 if CommandLine.arguments.contains("--magic-history-menu") {
@@ -563,20 +610,33 @@ private struct AnchorView: NSViewRepresentable {
     func updateNSView(_ v: NSView, context: Context) { anchor.view = v }
 }
 
-/// The round icon button Ideas and History open from.
-private struct MenuIcon: View {
+/// Shared size, hover, focus and disabled treatment for refresh, Ideas and History.
+private struct MagicIconButton: View {
     let symbol: String
+    let label: String
+    let action: () -> Void
     @State private var hovering = false
+    @FocusState private var focused: Bool
+    @Environment(\.isEnabled) private var enabled
 
     var body: some View {
-        Image(systemName: symbol)
-            .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(hovering ? Theme.text : Theme.chip)
-            .frame(width: 24, height: 24)
-            .background(Circle().fill(Theme.ink.opacity(hovering ? 0.12 : 0.07)))
-            .contentShape(Circle())
-            .onHover { hovering = $0 }
-            .animation(.easeOut(duration: 0.12), value: hovering)
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(hovering && enabled ? Theme.text : Theme.chip)
+                .frame(width: 24, height: 24)
+                .background(Circle().fill(Theme.ink.opacity(hovering && enabled ? 0.12 : 0.07)))
+                .overlay(Circle().strokeBorder(Theme.ink.opacity(focused ? 0.5 : 0)))
+                .contentShape(Circle())
+                .opacity(enabled ? 1 : 0.4)
+        }
+        .buttonStyle(.plain)
+        .fixedSize()
+        .focused($focused)
+        .accessibilityLabel(label)
+        .help(label)
+        .onHover { hovering = $0 }
+        .animation(.easeOut(duration: 0.12), value: hovering)
     }
 }
 
@@ -606,8 +666,8 @@ private struct PromptBox: View {
     @State private var picked = 0
     @State private var controller = MentionController()
 
-    static let baseHeight = 66.0
-    static let maxHeight = baseHeight * 3
+    static let baseHeight = 100.0
+    static let maxHeight = 198.0
     private static let font = Font.system(size: 12.5)
 
     private var height: Double { min(Self.maxHeight, max(Self.baseHeight, textHeight)) }
@@ -954,11 +1014,15 @@ private struct MentionList: View {
 private struct ChipLabel: View {
     var symbol: String?
     let title: String
+    var maxTitleWidth: CGFloat?
 
     var body: some View {
         HStack(spacing: 4) {
             if let symbol { Image(systemName: symbol).font(.system(size: 10, weight: .semibold)) }
             Text(title).font(.system(size: 11, weight: .medium))
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .frame(maxWidth: maxTitleWidth)
             Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold)).opacity(0.7)
         }
         .foregroundStyle(Theme.chip)
@@ -991,13 +1055,13 @@ private struct ModelChip: View {
             }
             .pickerStyle(.inline)
         } label: {
-            ChipLabel(title: ai.modelName(for: kind))
+            ChipLabel(title: ai.modelName(for: kind), maxTitleWidth: 140)
         }
         .menuStyle(.button)
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("Which \(kind.name) model makes the edit")
+        .help("\(ai.modelName(for: kind)) — which \(kind.name) model makes the edit")
     }
 }
 
@@ -1018,7 +1082,7 @@ private struct EffortChip: View {
             }
             .pickerStyle(.inline)
         } label: {
-            ChipLabel(symbol: "gauge.with.dots.needle.33percent", title: MagicAgent.effortName(ai.effort(for: kind)))
+            ChipLabel(symbol: "gauge.with.dots.needle.33percent", title: MagicAgent.effortName(ai.effort(for: kind)), maxTitleWidth: 70)
         }
         .menuStyle(.button)
         .buttonStyle(.plain)

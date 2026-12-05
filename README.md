@@ -30,9 +30,9 @@
 ### 使用 CC Switch
 
 1. 安装独立的 Codex CLI，在 CC Switch 中配置并启用 Codex 服务商和模型。
-2. 打开 **Magic → Codex → CC Switch / Codex config**，确认服务商并选择模型。
+2. 打开 **Magic → CC Switch**（位于 Local 后），确认服务商并选择模型。**Codex** 标签保留官方账号入口。
 3. 输入剪辑需求，例如「剪成 30 秒竖屏短片，添加淡入淡出」。
-4. 在 CC Switch 切换服务商后，点击 **Refresh** 或重新打开 Magic。
+4. 在 CC Switch 切换服务商后，点击服务商右侧的刷新图标，或重新打开 Magic。
 
 此模式无需登录官方账号，API 用量由所选服务商计费。服务商需支持 Responses API 和工具调用；分析画面还需支持图片输入。
 
@@ -49,10 +49,16 @@
 
 ```sh
 swift test
+python3 scripts/test-magic-ui.py
 bash scripts/build-relay.sh
+bash scripts/verify-relay.sh
 ```
 
 DMG 和 ZIP 安装包输出到 `dist/`。
+
+`main`、`Feture` 分支及 PR 会执行配置测试、原生界面验收、Release 构建和安装包校验。
+CI 提供 `Editroom-Relay-acceptance`（日志与原生渲染图）和 `Editroom-Relay-macOS-arm64`（安装包）两个产物。
+只有 `relay-v*` 标签或明确指定发布标签的手动任务才发布 Release。验收范围和复现步骤见 [验收说明](docs/magic-ui-acceptance.md)。
 
 ## 许可
 
