@@ -1,0 +1,23 @@
+{
+  "tag_name": "relay-v1.2.8-2",
+  "name": "Editroom Relay 1.2.8-2 · 黑金 ZXQ 图标版",
+  "published_at": "2026-12-05T03:13:26Z",
+  "body": "# Editroom Relay 1.2.8-2 · 黑金 ZXQ 图标版\n\n基于 Editroom 的社区二改版，支持沿用 CC Switch 管理的 Codex 中转配置。本次应用构建号为 30。\n\n## 本次更新\n\n- 使用黑金 ZXQ 应用图标，替换全部 10 个 macOS 图标尺寸。\n- 发布为 Latest，仓库首页提供 DMG 和 ZIP 的直接下载入口。\n- 保留已有 Release 重跑时更新附件的修复。\n\n## 下载与安装\n\n适用于 Apple silicon（M 系列芯片）、macOS 14 及以上。\n\n下载下方的 **Editroom-Relay-macOS-arm64.dmg**，打开后将 **Editroom Relay.app** 拖入 Applications。也可以下载 ZIP 解压使用。更新前请先保存项目并退出旧版 Relay。\n\n应用名称是 **Editroom Relay**，黑金 ZXQ 图标；可与原版 Editroom 同时保留。\n\n## 使用中转模型\n\n1. 先在 CC Switch 中选好支持 Responses API 和工具调用的 Codex 供应商。\n2. 打开 **Magic → Codex → CC Switch / Codex config**。\n3. 选择模型，输入剪辑要求。切换供应商后点击 Refresh。\n\n此模式使用你自己的供应商凭据与计费，不要求官方账号登录。\n\n## 验证与限制\n\n- 配置回归测试、完整 Release 编译、打包与发布流程已通过。\n- 下载附件包括 DMG、ZIP 和 SHA256SUMS.txt。\n- 使用 ad-hoc 签名，尚未进行 Apple 公证；首次启动可能需要在「系统设置 → 隐私与安全性」中允许打开。\n- 已禁用上游自动更新。「检查更新」打开本 fork 的下载页。\n- 实际剪辑效果和图片、工具调用兼容性取决于所选供应商与模型；仍需更广泛的真实素材验证。\n",
+  "assets": [
+    {
+      "name": "Editroom-Relay-macOS-arm64.dmg",
+      "digest": "sha256:d870ad0480808e8abff5c6168ce7f31b78d4e6665aab831686efc76fb1b962e4",
+      "size": 11898927
+    },
+    {
+      "name": "Editroom-Relay-macOS-arm64.zip",
+      "digest": "sha256:56f228a45da5481b6162545a8278f835c51687404fb72b3dc7443538a1c2e124",
+      "size": 10905045
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "digest": "sha256:6e44fded4f8d62590d7f4044f767236f49cd76702ee15885f5546c6b9d4bc908",
+      "size": 194
+    }
+  ]
+}

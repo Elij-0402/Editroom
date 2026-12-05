@@ -1,3 +1,4 @@
+import CodexSupport
 import Foundation
 import Network
 
@@ -61,7 +62,7 @@ final class MCPServer: ObservableObject {
                         let s = MCPServer.shared
                         s.running = true
                         s.listeningPort = s.listener?.port?.rawValue
-                        s.problem = number == 0 ? "Another copy of Editroom is answering AI apps; this one only runs its own Magic." : nil
+                        s.problem = number == 0 ? "Another copy of ZXQ Cut is answering AI apps; this one only runs its own Magic." : nil
                     case .failed(let e):
                         let s = MCPServer.shared
                         s.running = false
@@ -151,9 +152,9 @@ final class MCPServer: ObservableObject {
             return send("400 Bad Request", (try? JSONSerialization.data(withJSONObject: err)) ?? Data(), headers: ["Content-Type": "application/json"])
         }
         // The Claude app, disconnected in Editroom's Settings: say so instead of working.
-        if req.headers["x-editroom-from"] == "claude-app", AgentConnect.shared.claudeAppOff {
+        if req.headers["x-zxq-cut-from"] == "claude-app", AgentConnect.shared.claudeAppOff {
             guard json["id"] != nil else { return send("202 Accepted") }
-            let err = Self.error(json["id"], -32001, "Editroom is disconnected from Claude. To use it again, connect Claude in Editroom > Settings > Magic.")
+            let err = Self.error(json["id"], -32001, "ZXQ Cut is disconnected from Claude. To use it again, connect Claude in ZXQ Cut > Settings > Magic.")
             return send("200 OK", (try? JSONSerialization.data(withJSONObject: err)) ?? Data(), headers: ["Content-Type": "application/json"])
         }
         var session = req.headers["mcp-session-id"]
@@ -239,7 +240,7 @@ enum MCPHandler {
             return ok([
                 "protocolVersion": versions.contains(asked) ? asked : versions[0],
                 "capabilities": ["tools": ["listChanged": false]],
-                "serverInfo": ["name": "editroom", "title": "Editroom", "version": "1.0"],
+                "serverInfo": ["name": ProductIdentity.mcpName, "title": ProductIdentity.name, "version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.3.0"],
                 "instructions": MCPTools.instructions,
             ])
         case "ping":
@@ -281,7 +282,7 @@ enum MCPHandler {
                 guard draft != nil else { return ok(MCPTools.failure("This Magic edit was stopped or has finished. Stop now.")) }
             }
             guard let model = draft?.model ?? MCPServer.shared.model else {
-                return ok(MCPTools.failure("Editroom isn't ready yet."))
+                return ok(MCPTools.failure("ZXQ Cut isn't ready yet."))
             }
             // A Magic run's tool calls drive its thinking show.
             if let draft, let show = MagicThinking.current {

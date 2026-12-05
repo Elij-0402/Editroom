@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-05",
+  "upstream_commit": "afefad18e691695443f571d001a69f16e6eaea5c",
+  "releases": [
+    {
+      "tag": "relay-v1.2.8-1",
+      "release_id": 469935180,
+      "tag_commit": "030391ece9c15234b3ad11d271f5318b297fe33c",
+      "release_assets": [
+        {
+          "id": 834945093,
+          "name": "Editroom-Relay-macOS-arm64.dmg",
+          "size": 11124922,
+          "digest": "sha256:35d27726727c7ecd611a6f704c6b93dba6b437823caa94cf9e930ca007ef09aa"
+        },
+        {
+          "id": 834945107,
+          "name": "Editroom-Relay-macOS-arm64.zip",
+          "size": 10135193,
+          "digest": "sha256:06924f3535732ee8b3df233a0c64fd7c01c5d08624cf468af12d22effc0cec5e"
+        },
+        {
+          "id": 834945095,
+          "name": "SHA256SUMS.txt",
+          "size": 194,
+          "digest": "sha256:a31280c10a86091f549b3778d8f3ad24c93d3b5b783fee82111bda86ee5b479e"
+        }
+      ],
+      "asset_digests_and_original_checksums_verified": true,
+      "zip_signature_verified": true,
+      "version": "1.2.8",
+      "build": "29",
+      "bundle_id": "io.github.elij0402.EditroomRelay",
+      "notice_paths": [],
+      "dependency_pins": {
+        "Package.resolved": [
+          {
+            "identity": "tomlkit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/LebJe/TOMLKit.git",
+            "state": {
+              "revision": "ec6198d37d495efc6acd4dffbd262cdca7ff9b3f",
+              "version": "0.6.0"
+            }
+          }
+        ],
+        "Editroom.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": [
+          {
+            "identity": "sparkle",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/sparkle-project/Sparkle",
+            "state": {
+              "revision": "ab7d71291238df6e0492143b120c9b696a35f603",
+              "version": "2.10.1"
+            }
+          },
+          {
+            "identity": "tomlkit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/LebJe/TOMLKit.git",
+            "state": {
+              "revision": "ec6198d37d495efc6acd4dffbd262cdca7ff9b3f",
+              "version": "0.6.0"
+            }
+          }
+        ]
+      },
+      "ffmpeg": {
+        "version_output": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --arch=arm64 --cc=clang --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-network --disable-ffplay --disable-ffprobe --enable-ffmpeg --enable-small --disable-shared --enable-static --enable-videotoolbox --enable-zlib --enable-protocol='file,pipe' --enable-demuxer='mpegts,mpegps,mxf,matroska,ogg,avi,flv,asf,mov,wav,flac,mp3,aac,ac3,eac3,dv,mpegvideo,h264,hevc,m4v' --enable-muxer=mov --enable-parser='h264,hevc,aac,ac3,dca,mlp,mpegaudio,mpegvideo,vp8,vp9,av1,opus,vorbis,flac,dnxhd,dvbsub' --enable-bsf='aac_adtstoasc,extract_extradata,vp9_superframe' --enable-decoder='mpeg1video,mpeg2video,dnxhd,vp8,vp9,theora,h264,hevc,dvvideo,vorbis,opus,mp2,mp3,ac3,eac3,dca,truehd,flac,aac,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s16be,pcm_s24be,pcm_bluray,pcm_dvd' --enable-encoder='h264_videotoolbox,hevc_videotoolbox,aac,pcm_s16le' --enable-filter='scale,format,aresample,aformat,null,anull,setpts,asetpts' --enable-swscale --enable-swresample --extra-cflags='-Os -flto' --extra-ldflags='-flto -Wl,-dead_strip'\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0",
+        "license_output": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\n  built with Apple clang version 21.0.0 (clang-2100.4.1.1)\n  configuration: --prefix=/usr/local --arch=arm64 --cc=clang --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-network --disable-ffplay --disable-ffprobe --enable-ffmpeg --enable-small --disable-shared --enable-static --enable-videotoolbox --enable-zlib --enable-protocol='file,pipe' --enable-demuxer='mpegts,mpegps,mxf,matroska,ogg,avi,flv,asf,mov,wav,flac,mp3,aac,ac3,eac3,dv,mpegvideo,h264,hevc,m4v' --enable-muxer=mov --enable-parser='h264,hevc,aac,ac3,dca,mlp,mpegaudio,mpegvideo,vp8,vp9,av1,opus,vorbis,flac,dnxhd,dvbsub' --enable-bsf='aac_adtstoasc,extract_extradata,vp9_superframe' --enable-decoder='mpeg1video,mpeg2video,dnxhd,vp8,vp9,theora,h264,hevc,dvvideo,vorbis,opus,mp2,mp3,ac3,eac3,dca,truehd,flac,aac,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s16be,pcm_s24be,pcm_bluray,pcm_dvd' --enable-encoder='h264_videotoolbox,hevc_videotoolbox,aac,pcm_s16le' --enable-filter='scale,format,aresample,aformat,null,anull,setpts,asetpts' --enable-swscale --enable-swresample --extra-cflags='-Os -flto' --extra-ldflags='-flto -Wl,-dead_strip'\n  libavutil      61. 19.100 / 61. 19.100\n  libavcodec     63. 24.100 / 63. 24.100\n  libavformat    63. 16.100 / 63. 16.100\n  libavdevice    63.  5.100 / 63.  5.100\n  libavfilter    12.  8.100 / 12.  8.100\n  libswscale     10.  5.100 / 10.  5.100\n  libswresample   7.  6.100 /  7.  6.100\nffmpeg is free software; you can redistribute it and/or\nmodify it under the terms of the GNU Lesser General Public\nLicense as published by the Free Software Foundation; either\nversion 2.1 of the License, or (at your option) any later version.\n\nffmpeg is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU\nLesser General Public License for more details.\n\nYou should have received a copy of the GNU Lesser General Public\nLicense along with ffmpeg; if not, write to the Free Software\nFoundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA",
+        "minimum_macos": "27.2",
+        "vendor_sha256": "7defa4963576ba6f497bcec87a4ff4527b81262862f84112248db1d97ed5660f",
+        "packaged_sha256": "6fdd6d4b9fea2e83c78ef98aabbb2cda3631f8d11476877e0ee2598cf79d1eab",
+        "canonical_unsigned_sha256": "a4a1e1db5e61007f0c4ffba351d4c0c11370eb09772b1c6de5757981fa25a385",
+        "matches_tag_vendor_after_signature_normalization": true,
+        "tag_vendor_matches_upstream": true,
+        "historical_build_script_sha256": "81e10a8c3906f076bbc2562e41b52dcd5f5ac22e2b711eba2a75670bc2357116"
+      },
+      "packaged_sparkle_versions": {
+        "Editroom Relay.app/Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Info.plist": "2.10.1"
+      }
+    },
+    {
+      "tag": "relay-v1.2.8-2",
+      "release_id": 469977671,
+      "tag_commit": "9e795a761f4832465969476882feb83d1fd3ec50",
+      "release_assets": [
+        {
+          "id": 835036773,
+          "name": "Editroom-Relay-macOS-arm64.dmg",
+          "size": 11898927,
+          "digest": "sha256:d870ad0480808e8abff5c6168ce7f31b78d4e6665aab831686efc76fb1b962e4"
+        },
+        {
+          "id": 835036775,
+          "name": "Editroom-Relay-macOS-arm64.zip",
+          "size": 10905045,
+          "digest": "sha256:56f228a45da5481b6162545a8278f835c51687404fb72b3dc7443538a1c2e124"
+        },
+        {
+          "id": 835036774,
+          "name": "SHA256SUMS.txt",
+          "size": 194,
+          "digest": "sha256:6e44fded4f8d62590d7f4044f767236f49cd76702ee15885f5546c6b9d4bc908"
+        }
+      ],
+      "asset_digests_and_original_checksums_verified": true,
+      "zip_signature_verified": true,
+      "version": "1.2.8",
+      "build": "30",
+      "bundle_id": "io.github.elij0402.EditroomRelay",
+      "notice_paths": [],
+      "dependency_pins": {
+        "Package.resolved": [
+          {
+            "identity": "tomlkit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/LebJe/TOMLKit.git",
+            "state": {
+              "revision": "ec6198d37d495efc6acd4dffbd262cdca7ff9b3f",
+              "version": "0.6.0"
+            }
+          }
+        ],
+        "Editroom.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": [
+          {
+            "identity": "sparkle",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/sparkle-project/Sparkle",
+            "state": {
+              "revision": "ab7d71291238df6e0492143b120c9b696a35f603",
+              "version": "2.10.1"
+            }
+          },
+          {
+            "identity": "tomlkit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/LebJe/TOMLKit.git",
+            "state": {
+              "revision": "ec6198d37d495efc6acd4dffbd262cdca7ff9b3f",
+              "version": "0.6.0"
+            }
+          }
+        ]
+      },
+      "ffmpeg": {
+        "version_output": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang version 21.0.0 (clang-2100.4.1.1)\nconfiguration: --prefix=/usr/local --arch=arm64 --cc=clang --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-network --disable-ffplay --disable-ffprobe --enable-ffmpeg --enable-small --disable-shared --enable-static --enable-videotoolbox --enable-zlib --enable-protocol='file,pipe' --enable-demuxer='mpegts,mpegps,mxf,matroska,ogg,avi,flv,asf,mov,wav,flac,mp3,aac,ac3,eac3,dv,mpegvideo,h264,hevc,m4v' --enable-muxer=mov --enable-parser='h264,hevc,aac,ac3,dca,mlp,mpegaudio,mpegvideo,vp8,vp9,av1,opus,vorbis,flac,dnxhd,dvbsub' --enable-bsf='aac_adtstoasc,extract_extradata,vp9_superframe' --enable-decoder='mpeg1video,mpeg2video,dnxhd,vp8,vp9,theora,h264,hevc,dvvideo,vorbis,opus,mp2,mp3,ac3,eac3,dca,truehd,flac,aac,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s16be,pcm_s24be,pcm_bluray,pcm_dvd' --enable-encoder='h264_videotoolbox,hevc_videotoolbox,aac,pcm_s16le' --enable-filter='scale,format,aresample,aformat,null,anull,setpts,asetpts' --enable-swscale --enable-swresample --extra-cflags='-Os -flto' --extra-ldflags='-flto -Wl,-dead_strip'\nlibavutil      61. 19.100 / 61. 19.100\nlibavcodec     63. 24.100 / 63. 24.100\nlibavformat    63. 16.100 / 63. 16.100\nlibavdevice    63.  5.100 / 63.  5.100\nlibavfilter    12.  8.100 / 12.  8.100\nlibswscale     10.  5.100 / 10.  5.100\nlibswresample   7.  6.100 /  7.  6.100\n\nExiting with exit code 0",
+        "license_output": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers\n  built with Apple clang version 21.0.0 (clang-2100.4.1.1)\n  configuration: --prefix=/usr/local --arch=arm64 --cc=clang --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-network --disable-ffplay --disable-ffprobe --enable-ffmpeg --enable-small --disable-shared --enable-static --enable-videotoolbox --enable-zlib --enable-protocol='file,pipe' --enable-demuxer='mpegts,mpegps,mxf,matroska,ogg,avi,flv,asf,mov,wav,flac,mp3,aac,ac3,eac3,dv,mpegvideo,h264,hevc,m4v' --enable-muxer=mov --enable-parser='h264,hevc,aac,ac3,dca,mlp,mpegaudio,mpegvideo,vp8,vp9,av1,opus,vorbis,flac,dnxhd,dvbsub' --enable-bsf='aac_adtstoasc,extract_extradata,vp9_superframe' --enable-decoder='mpeg1video,mpeg2video,dnxhd,vp8,vp9,theora,h264,hevc,dvvideo,vorbis,opus,mp2,mp3,ac3,eac3,dca,truehd,flac,aac,pcm_s16le,pcm_s24le,pcm_s32le,pcm_s16be,pcm_s24be,pcm_bluray,pcm_dvd' --enable-encoder='h264_videotoolbox,hevc_videotoolbox,aac,pcm_s16le' --enable-filter='scale,format,aresample,aformat,null,anull,setpts,asetpts' --enable-swscale --enable-swresample --extra-cflags='-Os -flto' --extra-ldflags='-flto -Wl,-dead_strip'\n  libavutil      61. 19.100 / 61. 19.100\n  libavcodec     63. 24.100 / 63. 24.100\n  libavformat    63. 16.100 / 63. 16.100\n  libavdevice    63.  5.100 / 63.  5.100\n  libavfilter    12.  8.100 / 12.  8.100\n  libswscale     10.  5.100 / 10.  5.100\n  libswresample   7.  6.100 /  7.  6.100\nffmpeg is free software; you can redistribute it and/or\nmodify it under the terms of the GNU Lesser General Public\nLicense as published by the Free Software Foundation; either\nversion 2.1 of the License, or (at your option) any later version.\n\nffmpeg is distributed in the hope that it will be useful,\nbut WITHOUT ANY WARRANTY; without even the implied warranty of\nMERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU\nLesser General Public License for more details.\n\nYou should have received a copy of the GNU Lesser General Public\nLicense along with ffmpeg; if not, write to the Free Software\nFoundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA",
+        "minimum_macos": "27.2",
+        "vendor_sha256": "7defa4963576ba6f497bcec87a4ff4527b81262862f84112248db1d97ed5660f",
+        "packaged_sha256": "6fdd6d4b9fea2e83c78ef98aabbb2cda3631f8d11476877e0ee2598cf79d1eab",
+        "canonical_unsigned_sha256": "a4a1e1db5e61007f0c4ffba351d4c0c11370eb09772b1c6de5757981fa25a385",
+        "matches_tag_vendor_after_signature_normalization": true,
+        "tag_vendor_matches_upstream": true,
+        "historical_build_script_sha256": "81e10a8c3906f076bbc2562e41b52dcd5f5ac22e2b711eba2a75670bc2357116"
+      },
+      "packaged_sparkle_versions": {
+        "Editroom Relay.app/Contents/Frameworks/Sparkle.framework/Versions/B/Resources/Info.plist": "2.10.1"
+      }
+    }
+  ],
+  "source_status": "Historical source archive checksum and original build record were not retained; upstream version and script do not prove exact corresponding source."
+}

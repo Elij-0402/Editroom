@@ -1,3 +1,4 @@
+import CodexSupport
 import AppKit
 import SwiftUI
 
@@ -637,7 +638,7 @@ private struct MagicSettings: View {
                         }
                     }
                     .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.field))
-                    Text("Connected apps use your own Claude or ChatGPT plan; no API key needed. Disconnecting stops Editroom answering that app, for Magic and for edits you ask for in the app.")
+                    Text("Connected apps use your own Claude or ChatGPT plan; no API key needed. Disconnecting stops ZXQ Cut answering that app, for Magic and for edits you ask for in the app.")
                         .font(.system(size: 11))
                         .foregroundStyle(Theme.textFaint)
                         .fixedSize(horizontal: false, vertical: true)
@@ -645,10 +646,10 @@ private struct MagicSettings: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     SectionLabel(text: "Editing from other apps")
-                    ToggleRow(title: "Let AI apps edit in Editroom",
+                    ToggleRow(title: "Let AI apps edit in ZXQ Cut",
                               note: server.enabled
-                                ? "On: connected apps can edit here, with their own cursor, and every change can be undone. Only apps on this Mac can reach Editroom."
-                                : "Off: no app can reach Editroom, and Magic only makes quick cuts on this Mac.",
+                                ? "On: connected apps can edit here, with their own cursor, and every change can be undone. Only apps on this Mac can reach ZXQ Cut."
+                                : "Off: no app can reach ZXQ Cut, and Magic only makes quick cuts on this Mac.",
                               isOn: $server.enabled)
                     OwnAgentRow(enabled: server.enabled)
                     if let problem = server.problem, server.enabled {
@@ -689,13 +690,13 @@ private struct OwnAgentRow: View {
     @State private var copied = false
 
     private var prompt: String {
-        let launcher = Bundle.main.executablePath ?? "/Applications/Editroom Relay.app/Contents/MacOS/Editroom Relay"
+        let launcher = Bundle.main.executablePath ?? "/Applications/ZXQ Cut.app/Contents/MacOS/ZXQ Cut"
         return """
-        Connect to Editroom, the video editor on my Mac, and edit only through its MCP tools (never screenshots or clicks). \
-        Its MCP server runs as the command "\(launcher)" with the argument --mcp (stdio; it opens Editroom when needed), \
-        or at \(MCPServer.endpoint) (Streamable HTTP) while Editroom is open. Add it to your MCP settings as "editroom" \
+        Connect to ZXQ Cut, the video editor on my Mac, and edit only through its MCP tools (never screenshots or clicks). \
+        Its MCP server runs as the command "\(launcher)" with the argument --mcp (stdio; it opens ZXQ Cut when needed), \
+        or at \(MCPServer.endpoint) (Streamable HTTP) while ZXQ Cut is open. Add it to your MCP settings as "zxq_cut" \
         (or use the entry if it's already there). Until its tools appear in a new session, call the address directly. \
-        Then call get_project and list_media, and follow the instructions Editroom sends when you connect.
+        Then call get_project and list_media, and follow the instructions ZXQ Cut sends when you connect.
         """
     }
 
@@ -779,13 +780,13 @@ private struct AppRow: View {
         case (_, .failed(let message)): message
         case (.claude, .ready):
             connect.claudeAppOff && connect.claudeExtensionInstalled
-                ? "Disconnected. To remove Editroom from Claude too, use Claude's Settings > Extensions."
-                : "Adds Editroom to the Claude app as an extension."
+                ? "Disconnected. To remove ZXQ Cut from Claude too, use Claude's Settings > Extensions."
+                : "Adds ZXQ Cut to the Claude app as an extension."
         case (.claude, .waiting): "Click Install in the Claude app to finish."
         case (.claude, .connected): "Connected. Claude can edit here, and Magic can use it."
-        case (.chatgpt, .ready): "Adds Editroom to Codex in the ChatGPT app."
+        case (.chatgpt, .ready): "Adds ZXQ Cut to Codex in the ChatGPT app."
         case (.chatgpt, .connected): "Connected. ChatGPT can edit here, and Magic can use it."
-        case (.claudeCode, .ready): "Adds Editroom to Claude Code for all your projects."
+        case (.claudeCode, .ready): "Adds ZXQ Cut to Claude Code for all your projects."
         case (.claudeCode, .connected): "Connected. New Claude Code sessions can edit here."
         default: ""
         }
@@ -888,7 +889,7 @@ private struct UpdateSettings: View {
                             .foregroundStyle(Theme.textDim)
                             .fixedSize(horizontal: false, vertical: true)
                         PillButton(title: "View GitHub Releases", prominent: false) {
-                            NSWorkspace.shared.open(URL(string: "https://github.com/Elij-0402/Editroom/releases")!)
+                            NSWorkspace.shared.open(ProductIdentity.releasesURL)
                         }
                     }
                 }

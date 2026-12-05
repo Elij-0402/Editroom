@@ -179,10 +179,12 @@ enum AboutPanel {
             if let link { attributes[.link] = URL(string: link) }
             credits.append(NSAttributedString(string: text, attributes: attributes))
         }
-        add("Uses ")
-        add("FFmpeg", link: "https://ffmpeg.org")
-        add(", licensed under the ")
-        add("LGPL 2.1", link: "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html")
+        add("Independently maintained by Elij-0402.\n")
+        add("Based on Editroom", link: "https://github.com/robbietilton/Editroom")
+        add(" · MIT\n© 2026 Wonder Assembly LLC\n")
+        if let licenses = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Licenses") {
+            add("Licenses and credits", link: licenses.absoluteString)
+        }
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
         NSApp.activate()
         // Links in the text's own colour (white in Dark, black in Light), underlined, not the system blue.
@@ -234,7 +236,7 @@ struct EditroomApp: App {
     }
 
     var body: some Scene {
-        Window("Editroom", id: "main") {
+        Window("ZXQ Cut", id: "main") {
             WindowRoot(workspace: workspace)
                 .frame(minWidth: 1080, minHeight: 680)
         }
@@ -242,7 +244,7 @@ struct EditroomApp: App {
         .windowToolbarStyle(.unified(showsTitle: false))
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About Editroom") { AboutPanel.show() }
+                Button("About ZXQ Cut") { AboutPanel.show() }
                 Button("Check for Updates…") { Updates.shared.check() }
             }
             CommandGroup(replacing: .newItem) {

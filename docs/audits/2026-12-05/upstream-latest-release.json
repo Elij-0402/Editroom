@@ -1,0 +1,13 @@
+{
+  "tag_name": "v1.2.8",
+  "name": "Editroom 1.2.8",
+  "published_at": "2026-12-04T21:56:03Z",
+  "body": "- Improved timeline playback reliability during long editing sessions\n- Polished the app update installation prompt",
+  "assets": [
+    {
+      "name": "Editroom.dmg",
+      "digest": "sha256:f40cde0b7001547d5e3f559d28b5f13190e447ef2bb6380c6ecbe138684f8604",
+      "size": 13659505
+    }
+  ]
+}

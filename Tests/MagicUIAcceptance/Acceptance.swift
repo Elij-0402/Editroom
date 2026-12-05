@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import CodexSupport
+import AVFoundation
 
 /// Compiled only into scripts/test-magic-ui.py's isolated app copy.
 /// Exercises the real presentation adapter, MagicAgent and native SwiftUI views.
@@ -37,12 +38,45 @@ enum MagicUIAcceptance {
                 try "#!/bin/sh\nexit 97\n".write(to: file, atomically: true, encoding: .utf8)
                 try fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: file.path)
             }
-            try #"{"mcpServers":{"editroom":{}}}"#.write(to: fixture.appendingPathComponent(".claude.json"), atomically: true, encoding: .utf8)
+            try #"{"mcpServers":{"editroom":{},"zxq_cut":{}}}"#.write(to: fixture.appendingPathComponent(".claude.json"), atomically: true, encoding: .utf8)
             let defaults = UserDefaults.standard
             defaults.removePersistentDomain(forName: domain)
             defer { defaults.removePersistentDomain(forName: domain) }
+            defaults.set(false, forKey: EditorModel.autosaveKey)
             AgentConnect.shared.home = fixture
             AgentConnect.shared.openInClaude = false
+
+            // Real connector operations are restricted to the throwaway home.
+            let upstreamConfig = "model = 'fixture'\n[mcp_servers.editroom]\ncommand = '/Applications/Editroom.app/Contents/MacOS/Editroom'\n"
+            try upstreamConfig.write(to: configFile, atomically: true, encoding: .utf8)
+            try AgentConnect.shared.connectCodex()
+            try check(AgentConnect.shared.codexConnected, "ZXQ Cut installs its own MCP connection")
+            try AgentConnect.shared.disconnectCodex()
+            let restored = try String(contentsOf: configFile, encoding: .utf8)
+            try check(restored == upstreamConfig, "Connect/disconnect preserves upstream config byte-for-byte")
+            let extensionFile = try AgentConnect.shared.makeClaudeExtension()
+            let extensionDirectory = fixture.appendingPathComponent("extension-check")
+            let unzip = Process()
+            unzip.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
+            unzip.arguments = ["-qo", extensionFile.path, "-d", extensionDirectory.path]
+            try unzip.run(); unzip.waitUntilExit()
+            let manifestData = try Data(contentsOf: extensionDirectory.appendingPathComponent("manifest.json"))
+            let manifest = try JSONSerialization.jsonObject(with: manifestData) as! [String: Any]
+            try check(manifest["name"] as? String == ProductIdentity.mcpName
+                      && manifest["display_name"] as? String == ProductIdentity.name,
+                      "Claude extension has the independent product identity")
+            let extensionLicense = try Data(contentsOf: extensionDirectory.appendingPathComponent("LICENSE"))
+            let originalLicense = try Data(contentsOf: Bundle.main.url(forResource: "Editroom-MIT", withExtension: "txt", subdirectory: "Licenses")!)
+            try check(extensionLicense == originalLicense && manifest["license"] as? String == "MIT",
+                      "Generated extension carries the complete upstream MIT license")
+            try check(fm.fileExists(atPath: extensionDirectory.appendingPathComponent("icon.png").path),
+                      "Generated extension includes the bundled product icon")
+            let handshake = MCPHandler.handshake(["id": 1, "method": "initialize"])!
+            let serverInfo = (handshake["result"] as! [String: Any])["serverInfo"] as! [String: String]
+            try check(serverInfo["name"] == ProductIdentity.mcpName, "MCP handshake advertises ZXQ Cut")
+            try check(Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Licenses") != nil,
+                      "Offline license index is bundled")
+            try check(Bundle.main.url(forResource: "Base", withExtension: "mp4") != nil, "Engine base video is retained")
 
             func writeConfig(name: String = "OmniAi", model: String = "gpt-6-astra", effort: String = "medium") throws {
                 let config = """
@@ -55,6 +89,8 @@ enum MagicUIAcceptance {
                 wire_api = "responses"
                 requires_openai_auth = false
                 [mcp_servers.editroom]
+                command = "/usr/bin/false"
+                [mcp_servers.zxq_cut]
                 command = "/usr/bin/false"
                 """
                 try config.write(to: configFile, atomically: true, encoding: .utf8)
@@ -124,6 +160,8 @@ enum MagicUIAcceptance {
             try check(defaults.string(forKey: "magicTab") == "chatgpt", "No new execution/history tab identifier is stored")
 
             let editor = EditorModel(slot: "magic-ui-acceptance", background: true)
+            try productSnapshot(editor, output: output)
+            try projectAndExportSmoke(editor, output: fixture)
             ai.prompt = ""
             ai.setModel("gpt-6-astra", effort: "medium", for: .chatgpt)
             for theme in [AppTheme.dark, .grey, .amber, .light] {
@@ -166,6 +204,81 @@ enum MagicUIAcceptance {
             print("FAIL \(error)")
             exit(1)
         }
+    }
+
+    private static func projectAndExportSmoke(_ editor: EditorModel, output: URL) throws {
+        let original = editor.project
+        let saved = output.appendingPathComponent("ZXQ Cut Study.room")
+        editor.saveForTest(to: saved)
+        let data = try Data(contentsOf: saved)
+        let decoded = try JSONDecoder().decode(SavedDocument.self, from: data)
+        try check(decoded.project.clips.count == original.clips.count
+                  && decoded.project.assets.count == original.assets.count,
+                  "Project save preserves clips and media")
+        for ext in ["room", "cutplay"] {
+            let url = output.appendingPathComponent("compatible.\(ext)")
+            try data.write(to: url)
+            try check(EditorModel.isProjectFile(url), "Recognizes compatible .\(ext) projects")
+            editor.open(url: url)
+            try check(editor.project.clips.map(\.id) == original.clips.map(\.id)
+                      && abs(editor.project.duration - original.duration) < 0.001,
+                      "Reopens .\(ext) with the original timeline")
+        }
+        var loaded = false
+        Task { await BaseVideo.load(); loaded = true }
+        let loadDeadline = Date().addingTimeInterval(15)
+        while !loaded && Date() < loadDeadline { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        try check(loaded && BaseVideo.track != nil, "Retained Base.mp4 loads as an engine video track")
+        let export = Exporter()
+        var short = original
+        short.clips = [original.clips[0]]
+        short.clips[0].duration = 0.5
+        var settings = ExportSettings()
+        settings.height = 360
+        settings.includeAudio = false
+        let movie = output.appendingPathComponent("engine-smoke.mp4")
+        try? FileManager.default.removeItem(at: movie)
+        export.start(project: short, media: editor.media, settings: settings, url: movie)
+        let deadline = Date().addingTimeInterval(45)
+        while export.state == .running && Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        try check(export.state == .done(movie), "Real editing engine exports an H.264 clip: \(export.state)")
+        var duration: Double?
+        Task { duration = (try? await AVURLAsset(url: movie).load(.duration).seconds) ?? -1 }
+        let readDeadline = Date().addingTimeInterval(10)
+        while duration == nil && Date() < readDeadline { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        try check((duration ?? 0) >= 0.45 && (duration ?? 2) < 0.7, "Exported clip decodes with the expected duration")
+    }
+
+    private static func productSnapshot(_ editor: EditorModel, output: URL) throws {
+        guard let directory = ProcessInfo.processInfo.environment["ZXQ_BRAND_MEDIA"] else {
+            throw Failure(message: "Procedural demo media directory missing")
+        }
+        let urls = (1...3).map { URL(fileURLWithPath: directory).appendingPathComponent("Study-\($0).png") }
+        try check(urls.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }, "All screenshot media is generated locally")
+        var imported: [MediaAsset]?
+        editor.importFiles(urls, offerMatch: false) { imported = $0 }
+        let deadline = Date().addingTimeInterval(20)
+        while imported == nil && Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.05)) }
+        guard let assets = imported, assets.count == 3 else { throw Failure(message: "Demo media import failed") }
+        for asset in assets {
+            editor.seek(to: editor.project.duration)
+            editor.addAtPlayhead(.asset(asset.id))
+        }
+        editor.setView(pps: 52, scrollX: 0)
+        editor.seek(to: 0)
+        if let image = NSImage(contentsOf: urls[0])?.cgImage(forProposedRect: nil, context: nil, hints: nil) {
+            editor.sourcePreview.show(assets[0], at: 0, image: image)
+        }
+        Theme.current = .dark
+        NSApp.appearance = NSAppearance(named: .darkAqua)
+        let host = NSHostingView(rootView: ContentView(model: editor).environment(\.colorScheme, .dark))
+        host.frame = NSRect(x: 0, y: 0, width: 1480, height: 900)
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.5))
+        guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { throw Failure(message: "Product screenshot bitmap unavailable") }
+        host.cacheDisplay(in: host.bounds, to: bitmap)
+        try bitmap.representation(using: .png, properties: [:])!.write(to: output.appendingPathComponent("editor.png"))
+        try check(editor.project.assets.count == 3 && !editor.project.clips.isEmpty, "Original demo media populates the real editing UI")
     }
 
     private static func snapshot(_ name: String, theme: AppTheme = .dark, model: EditorModel,

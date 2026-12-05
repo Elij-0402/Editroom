@@ -19,3 +19,5 @@ dist/
 
 .build/
 .swiftpm/
+__pycache__/
+*.pyc

@@ -502,7 +502,7 @@ final class EditorModel: ObservableObject {
                             }
                             // The AI's fix: the second caption retyped, the third taken out.
                             if blocks.count >= 3 {
-                                let out = try? await MCPTools.call("set_captions", ["edit": [["at": (blocks[1].start + blocks[1].end) / 2, "text": "We made Editroom"],
+                                let out = try? await MCPTools.call("set_captions", ["edit": [["at": (blocks[1].start + blocks[1].end) / 2, "text": "We made ZXQ Cut"],
                                                                                             ["at": blocks[2].start + 0.01, "text": ""]]], model: self, client: nil)
                                 let now = self.captionBlocks
                                 log += "CAPTIONS edit via set_captions: \(out == nil ? "failed" : "ok")\n"

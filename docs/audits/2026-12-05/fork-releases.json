@@ -1,0 +1,16 @@
+[
+  {
+    "body": "# Editroom Relay 1.2.8-2 · 黑金 ZXQ 图标版\n\n基于 Editroom 的社区二改版，支持沿用 CC Switch 管理的 Codex 中转配置。本次应用构建号为 30。\n\n## 本次更新\n\n- 使用黑金 ZXQ 应用图标，替换全部 10 个 macOS 图标尺寸。\n- 发布为 Latest，仓库首页提供 DMG 和 ZIP 的直接下载入口。\n- 保留已有 Release 重跑时更新附件的修复。\n\n## 下载与安装\n\n适用于 Apple silicon（M 系列芯片）、macOS 14 及以上。\n\n下载下方的 **Editroom-Relay-macOS-arm64.dmg**，打开后将 **Editroom Relay.app** 拖入 Applications。也可以下载 ZIP 解压使用。更新前请先保存项目并退出旧版 Relay。\n\n应用名称是 **Editroom Relay**，黑金 ZXQ 图标；可与原版 Editroom 同时保留。\n\n## 使用中转模型\n\n1. 先在 CC Switch 中选好支持 Responses API 和工具调用的 Codex 供应商。\n2. 打开 **Magic → Codex → CC Switch / Codex config**。\n3. 选择模型，输入剪辑要求。切换供应商后点击 Refresh。\n\n此模式使用你自己的供应商凭据与计费，不要求官方账号登录。\n\n## 验证与限制\n\n- 配置回归测试、完整 Release 编译、打包与发布流程已通过。\n- 下载附件包括 DMG、ZIP 和 SHA256SUMS.txt。\n- 使用 ad-hoc 签名，尚未进行 Apple 公证；首次启动可能需要在「系统设置 → 隐私与安全性」中允许打开。\n- 已禁用上游自动更新。「检查更新」打开本 fork 的下载页。\n- 实际剪辑效果和图片、工具调用兼容性取决于所选供应商与模型；仍需更广泛的真实素材验证。\n",
+    "name": "Editroom Relay 1.2.8-2 · 黑金 ZXQ 图标版",
+    "prerelease": false,
+    "published_at": "2026-12-05T03:13:26Z",
+    "tag_name": "relay-v1.2.8-2"
+  },
+  {
+    "body": "Editroom Relay 首个预览版，基于 robbietilton/Editroom 1.2.8。\n\n### 下载与使用\n\n下载下面的 DMG，将 **Editroom Relay.app** 拖入 Applications。也可以下载 ZIP 解压使用。\n\n需要 Apple silicon Mac、macOS 14 或更新版本，以及已经安装并配置好的 Codex CLI。\n\n1. 在 CC Switch 的 Codex 页面选择供应商和模型。\n2. 打开 Editroom Relay → Magic → Codex。\n3. 选择 **CC Switch / Codex config**，确认供应商名称后输入剪辑要求。\n4. 在 CC Switch 更换供应商后，点击 Refresh 或重新打开 Magic。\n\n这个模式使用你自己的 API 配置和额度，不要求登录官方 Codex/ChatGPT 账号。Claude 和 Official account 模式保持原版授权方式。\n\n### 本版改动\n\n- 读取现有 Codex 配置和模型目录，支持 Responses 接口、工具调用和图片输入。\n- 官方授权失败不再拦截自定义供应商模式；供应商报错也不会触发官方登录。\n- 每次任务只导入选中供应商和 Editroom 工具，不修改原有 Codex 配置。\n- 应用标识、缓存、恢复文件和 MCP 端口独立于原版。\n- 停用原作者的自动更新，更新入口指向本仓库。\n\n### 验证与限制\n\n配置回归测试通过；已使用真实 Codex 和中转供应商完成 MCP 读取项目、查看图片并识别颜色的联调。该联调使用测试素材和测试 MCP 服务，并不代表所有供应商或真实视频剪辑场景都已验证。\n\n本版为 ad-hoc 签名的预览包，尚未做 Apple Developer ID 签名与公证，macOS 可能要求在“隐私与安全性”中确认打开。命名 Codex profile 和仅存于钥匙串的中转密钥暂不支持。环境变量密钥需要对应用进程可见。\n\n为兼容 Xcode 26 构建环境，关闭了上游依赖 macOS 27 SDK 的可选本地图片描述路径；Vision 标签和远程模型看图工具仍保留。\n\n上游项目及许可证见仓库 README 和 LICENSE。所有用户的密钥、供应商账户配置和素材均未包含在安装包或仓库中。\n",
+    "name": "Editroom Relay 1.2.8 · 首个中转站预览版",
+    "prerelease": true,
+    "published_at": "2026-12-05T01:57:37Z",
+    "tag_name": "relay-v1.2.8-1"
+  }
+]

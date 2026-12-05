@@ -234,7 +234,7 @@ final class MagicAgent: ObservableObject {
         let hasEdit = !onTimeline.isEmpty
         var lines: [String] = []
         lines.append("""
-        You're the editor in Editroom, the video editor open on this Mac. Use only the editroom tools, and don't stop \
+        You're the editor in ZXQ Cut, the video editor open on this Mac. Use only the zxq_cut tools, and don't stop \
         to ask anything: nobody can answer until you've finished. If what they wrote isn't about the video (a \
         question, a chat), just answer it in a sentence or two: don't look at the media or change anything.
         """)
@@ -255,7 +255,7 @@ final class MagicAgent: ObservableObject {
             lines.append("The timeline is empty: build the video from the library.")
         }
         lines.append("""
-        Use what's in the library (list_media) and Editroom's own titles, transitions, colour and sound levels. \
+        Use what's in the library (list_media) and ZXQ Cut's own titles, transitions, colour and sound levels. \
         The one thing you can add is music or sound you find online, with download_media (see below). If what \
         they asked for needs something else the library doesn't have (a logo, more footage), do the best you can \
         without it, and say what was missing at the end.
@@ -465,7 +465,7 @@ final class MagicAgent: ObservableObject {
         log("MAGIC AI \(kind.rawValue) request \"\(request)\"")
         Task {
             guard await serverReady() else {
-                alert("Couldn't start Magic", "Editroom couldn't open its connection for \(kind.name).")
+                alert("Couldn't start Magic", "ZXQ Cut couldn't open its connection for \(kind.name).")
                 return done()
             }
             if !usingCustomCodex { guard await signIn(kind, cli) else { return done() } }
@@ -579,7 +579,7 @@ final class MagicAgent: ObservableObject {
         p.currentDirectoryURL = folder
         switch kind {
         case .claude:
-            let config = #"{"mcpServers":{"editroom":{"type":"http","url":"\#(url)"}}}"#
+            let config = #"{"mcpServers":{"zxq_cut":{"type":"http","url":"\#(url)"}}}"#
             p.arguments = [
                 "-p", "--output-format", "stream-json", "--verbose", "--no-session-persistence",
                 "--mcp-config", config, "--strict-mcp-config",
@@ -589,9 +589,9 @@ final class MagicAgent: ObservableObject {
                 // Editroom's tools, and web search and reading pages (to find music). None of Claude
                 // Code's others: no files, no shell.
                 "--tools", "WebSearch,WebFetch",
-                "--allowedTools", "mcp__editroom", "WebSearch", "WebFetch",
-                "--disallowedTools", "mcp__editroom__auto_edit", "mcp__editroom__import_media", "mcp__editroom__save_project",
-                "mcp__editroom__export",
+                "--allowedTools", "mcp__zxq_cut", "WebSearch", "WebFetch",
+                "--disallowedTools", "mcp__zxq_cut__auto_edit", "mcp__zxq_cut__import_media", "mcp__zxq_cut__save_project",
+                "mcp__zxq_cut__export",
             ]
             if !model(for: kind).isEmpty { p.arguments! += ["--model", model(for: kind)] }
             if !effort(for: kind).isEmpty { p.arguments! += ["--effort", effort(for: kind)] }
@@ -617,9 +617,9 @@ final class MagicAgent: ObservableObject {
                     "--search",
                     "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
                     "-s", "read-only", "-C", folder.path,
-                    "-c", "mcp_servers.editroom.url=\"\(url)\"",
-                    "-c", "mcp_servers.editroom.tool_timeout_sec=300",
-                    "-c", "mcp_servers.editroom.startup_timeout_sec=30",
+                    "-c", "mcp_servers.zxq_cut.url=\"\(url)\"",
+                    "-c", "mcp_servers.zxq_cut.tool_timeout_sec=300",
+                    "-c", "mcp_servers.zxq_cut.startup_timeout_sec=30",
                     "-c", "approval_policy=\"never\"",
                 ]
                 if !model(for: kind).isEmpty { p.arguments! += ["-m", model(for: kind)] }
@@ -690,7 +690,7 @@ final class MagicAgent: ObservableObject {
         case "assistant":
             guard let content = (json["message"] as? [String: Any])?["content"] as? [[String: Any]] else { return }
             if let tool = content.last(where: { $0["type"] as? String == "tool_use" })?["name"] as? String {
-                toolCalled(tool.replacingOccurrences(of: "mcp__editroom__", with: ""))
+                toolCalled(tool.replacingOccurrences(of: "mcp__zxq_cut__", with: ""))
             }
             if let text = content.last(where: { $0["type"] as? String == "text" })?["text"] as? String, !text.isEmpty {
                 lastMessage = text

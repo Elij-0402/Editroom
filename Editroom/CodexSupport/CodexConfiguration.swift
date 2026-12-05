@@ -116,14 +116,14 @@ public struct CodexConfiguration {
         config["model"] = model
         if effort.isEmpty { config.remove(at: "model_reasoning_effort") }
         else { config["model_reasoning_effort"] = effort }
-        config["mcp_servers"] = TOMLTable(["editroom": TOMLTable([
+        config["mcp_servers"] = TOMLTable([ProductIdentity.mcpName: TOMLTable([
             "url": endpoint, "startup_timeout_sec": 30, "tool_timeout_sec": 300,
         ])])
         if let key = config["model_providers"]?.table?[providerID]?.table?["env_key"]?.string,
            environment[key]?.isEmpty != false {
-            throw ConfigurationError.invalid("The provider's API-key environment variable is unavailable to Editroom. Configure the credential in CC Switch or launch Editroom with that variable set.")
+            throw ConfigurationError.invalid("The provider's API-key environment variable is unavailable to ZXQ Cut. Configure the credential in CC Switch or launch ZXQ Cut with that variable set.")
         }
-        let runHome = FileManager.default.temporaryDirectory.appendingPathComponent("editroom-codex-\(UUID().uuidString)", isDirectory: true)
+        let runHome = FileManager.default.temporaryDirectory.appendingPathComponent("zxq-cut-codex-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: runHome, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
         let run = CodexRun(home: runHome)
         do {
