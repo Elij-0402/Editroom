@@ -1,6 +1,12 @@
 # Editroom Relay
 
+<p align="center"><img src="docs/relay-icon.png" width="128" alt="Editroom Relay ZXQ icon"></p>
+
 A personal fork of [robbietilton/Editroom](https://github.com/robbietilton/Editroom), adding support for the existing Codex provider configuration managed by CC Switch.
+
+**[下载 macOS 安装包 / Download DMG](https://github.com/Elij-0402/Editroom/releases/latest/download/Editroom-Relay-macOS-arm64.dmg)** · [ZIP](https://github.com/Elij-0402/Editroom/releases/latest/download/Editroom-Relay-macOS-arm64.zip) · [Release notes / All versions](https://github.com/Elij-0402/Editroom/releases)
+
+For Apple silicon Macs running macOS 14 or later. Community build, ad-hoc signed and not Apple-notarized.
 
 ## Use your configured provider
 
@@ -8,17 +14,17 @@ A personal fork of [robbietilton/Editroom](https://github.com/robbietilton/Editr
 2. Open **Magic → Codex → CC Switch / Codex config**. No official account login is requested in this mode.
 3. Check the provider name, choose a model and enter your editing request. After switching providers in CC Switch, click **Refresh** or reopen Magic.
 
-The app reads `$CODEX_HOME/config.toml` (normally `~/.codex/config.toml`) and its `model_catalog_json`. It supports inline provider credentials, API keys in `auth.json`, and environment credentials available to the app. It does not read CC Switch's database, copy your settings into the repository, or change the original Codex configuration. Named Codex profiles and keychain-only provider credentials are not imported in this preview.
+The app reads `$CODEX_HOME/config.toml` (normally `~/.codex/config.toml`) and its `model_catalog_json`. It supports inline provider credentials, API keys in `auth.json`, and environment credentials available to the app. It does not read CC Switch's database, copy your settings into the repository, or change the original Codex configuration. Named Codex profiles and keychain-only provider credentials are currently not imported.
 
 Each run gets a private temporary configuration containing the selected provider and Editroom tools only. Other MCP servers, hooks and personal instructions are not imported. The temporary configuration is removed when the run ends. Provider usage is billed by your provider. Claude and the official Codex mode retain the upstream authentication flow.
 
 ## Downloads and builds
 
-[Downloads](https://github.com/Elij-0402/Editroom/releases) are published as preview releases. **Editroom Relay.app** uses a separate bundle identifier, recovery/cache folders and MCP port (47921), and can coexist with the original app. Upstream automatic updates are disabled; **Check for Updates** opens this fork's releases.
+[Downloads](https://github.com/Elij-0402/Editroom/releases/latest) are published in this fork's Releases, with the newest release marked **Latest**. **Editroom Relay.app** uses the black-and-gold ZXQ icon, a separate bundle identifier, recovery/cache folders and MCP port (47921), and can coexist with the original app. Upstream automatic updates are disabled; **Check for Updates** opens this fork's releases.
 
-GitHub Actions builds an Apple silicon DMG and ZIP on pushes to `main`. A `relay-v*` tag publishes a preview release after tests and compilation pass. Builds are ad-hoc signed, **not Apple-notarized**; macOS may require approval in **System Settings → Privacy & Security**. Developer ID signing and notarization are needed for a normal trusted distribution.
+GitHub Actions builds an Apple silicon DMG and ZIP on pushes to `main`. A `relay-v*` tag publishes a release after tests and compilation pass. Builds are ad-hoc signed, **not Apple-notarized**; macOS may require approval in **System Settings → Privacy & Security**. Developer ID signing and notarization are needed for a normal trusted distribution. Real-footage editing still needs broader validation, and provider compatibility varies.
 
-The preview builds with Xcode 26. Apple's optional macOS 27 on-device image-description path is disabled for SDK compatibility; Vision tagging and remote model image tools remain available.
+Relay builds with Xcode 26. Apple's optional macOS 27 on-device image-description path is disabled for SDK compatibility; Vision tagging and remote model image tools remain available.
 
 Local build (full Xcode 26+ required):
 
@@ -29,13 +35,13 @@ bash scripts/build-relay.sh
 
 Output: `dist/Editroom-Relay-macOS-arm64.dmg` and `.zip`. The original `scripts/release.sh` / `publish.sh` are upstream references; use `build-relay.sh` and the workflow for this fork.
 
+The Relay icon uses user-supplied artwork in `docs/relay-icon-artwork.png`. Regenerate the asset catalog with `zsh scripts/make-icon.sh docs/relay-icon-artwork.png`.
+
 The original MIT notice and bundled FFmpeg/Sparkle notices remain applicable. TOMLKit is MIT licensed and includes toml++ (MIT).
 
 ---
 
-<p align="center"><img src="docs/icon.png" width="128" alt="Editroom icon"></p>
-
-# Editroom
+# Editing features inherited from Editroom
 
 Fast and powerful video editing for Mac. Free, open source, and always yours.
 
@@ -47,7 +53,7 @@ Because it's open source, you can download the Xcode project and add, remove, or
 
 ## Installation
 
-Download the latest release from [GitHub Releases](https://github.com/robbietilton/Editroom/releases/latest), open the DMG and drag Editroom to Applications. Editroom checks for updates itself (Editroom › Check for Updates…).
+Download the latest Relay release from [GitHub Releases](https://github.com/Elij-0402/Editroom/releases/latest), open the DMG and drag **Editroom Relay** to Applications. **Check for Updates…** opens this fork's downloads.
 
 ## Features
 
