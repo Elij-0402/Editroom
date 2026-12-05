@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import CodexSupport
 
 /// Magic with an AI: Claude (through Claude Code) or ChatGPT (through Codex, which the ChatGPT app
 /// ships) works out the edit in the background on a hidden draft of the project, using Editroom's
@@ -611,19 +612,19 @@ final class MagicAgent: ObservableObject {
                     return done()
                 }
             } else {
-            p.arguments = [
-                // Web search (to find music); the shell stays read-only and offline.
-                "--search",
-                "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
-                "-s", "read-only", "-C", folder.path,
-                "-c", "mcp_servers.editroom.url=\"\(url)\"",
-                "-c", "mcp_servers.editroom.tool_timeout_sec=300",
-                "-c", "mcp_servers.editroom.startup_timeout_sec=30",
-                "-c", "approval_policy=\"never\"",
-            ]
-            if !model(for: kind).isEmpty { p.arguments! += ["-m", model(for: kind)] }
-            if !effort(for: kind).isEmpty { p.arguments! += ["-c", "model_reasoning_effort=\"\(effort(for: kind))\""] }
-            p.arguments! += ["-"]
+                p.arguments = [
+                    // Web search (to find music); the shell stays read-only and offline.
+                    "--search",
+                    "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--ignore-user-config",
+                    "-s", "read-only", "-C", folder.path,
+                    "-c", "mcp_servers.editroom.url=\"\(url)\"",
+                    "-c", "mcp_servers.editroom.tool_timeout_sec=300",
+                    "-c", "mcp_servers.editroom.startup_timeout_sec=30",
+                    "-c", "approval_policy=\"never\"",
+                ]
+                if !model(for: kind).isEmpty { p.arguments! += ["-m", model(for: kind)] }
+                if !effort(for: kind).isEmpty { p.arguments! += ["-c", "model_reasoning_effort=\"\(effort(for: kind))\""] }
+                p.arguments! += ["-"]
             }
         }
         if p.environment == nil { p.environment = Self.environment }

@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		CA0000000000000000000102 /* ffmpeg in Copy ffmpeg */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000101 /* ffmpeg */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		CA0000000000000000000203 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = CA0000000000000000000202 /* Sparkle */; };
-		CB0000000000000000000003 /* TOMLKit in Frameworks */ = {isa = PBXBuildFile; productRef = CB0000000000000000000002 /* TOMLKit */; };
+		CB0000000000000000000003 /* CodexSupport in Frameworks */ = {isa = PBXBuildFile; productRef = CB0000000000000000000002 /* CodexSupport */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -35,9 +35,18 @@
 		CA0000000000000000000002 /* Editroom */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Editroom;
+            exceptions = (CB0000000000000000000004,);
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+        CB0000000000000000000004 = {
+            isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+            membershipExceptions = (CodexSupport,);
+            target = CA0000000000000000000006;
+        };
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		CA0000000000000000000003 /* Frameworks */ = {
@@ -45,7 +54,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CA0000000000000000000203 /* Sparkle in Frameworks */,
-				CB0000000000000000000003 /* TOMLKit in Frameworks */,
+				CB0000000000000000000003 /* CodexSupport in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,7 +100,7 @@
 			name = Editroom;
 			packageProductDependencies = (
 				CA0000000000000000000202 /* Sparkle */,
-				CB0000000000000000000002 /* TOMLKit */,
+				CB0000000000000000000002 /* CodexSupport */,
 			);
 			productName = Editroom;
 			productReference = CA0000000000000000000001 /* Editroom.app */;
@@ -123,7 +132,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				CA0000000000000000000201 /* XCRemoteSwiftPackageReference "Sparkle" */,
-				CB0000000000000000000001 /* TOMLKit */,
+				CB0000000000000000000001 /* CodexSupport */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CA0000000000000000000005 /* Products */;
@@ -306,10 +315,9 @@
 				minimumVersion = 2.6.0;
 			};
 		};
-        CB0000000000000000000001 /* TOMLKit */ = {
-            isa = XCRemoteSwiftPackageReference;
-            repositoryURL = "https://github.com/LebJe/TOMLKit.git";
-            requirement = { kind = exactVersion; version = 0.6.0; };
+        CB0000000000000000000001 /* CodexSupport */ = {
+            isa = XCLocalSwiftPackageReference;
+            relativePath = .;
         };
 /* End XCRemoteSwiftPackageReference section */
 
@@ -319,10 +327,10 @@
 			package = CA0000000000000000000201 /* XCRemoteSwiftPackageReference "Sparkle" */;
 			productName = Sparkle;
 		};
-        CB0000000000000000000002 /* TOMLKit */ = {
+        CB0000000000000000000002 /* CodexSupport */ = {
             isa = XCSwiftPackageProductDependency;
-            package = CB0000000000000000000001 /* TOMLKit */;
-            productName = TOMLKit;
+            package = CB0000000000000000000001 /* CodexSupport */;
+            productName = CodexSupport;
         };
 /* End XCSwiftPackageProductDependency section */
 	};

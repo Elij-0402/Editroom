@@ -1,14 +1,14 @@
 import Foundation
-import TOMLKit
+internal import TOMLKit
 
 /// Imports only inference settings. Personal MCP servers, hooks, shell permissions and instructions
 /// must not become part of a video-editing run. Credentials never go into command-line arguments.
-struct CodexConfiguration {
-    struct Model {
-        let id: String
-        let name: String
-        let efforts: [String]
-        let defaultEffort: String
+public struct CodexConfiguration {
+    public struct Model {
+        public let id: String
+        public let name: String
+        public let efforts: [String]
+        public let defaultEffort: String
     }
 
     enum ConfigurationError: LocalizedError {
@@ -18,22 +18,22 @@ struct CodexConfiguration {
         }
     }
 
-    let home: URL
-    let providerID: String
-    let providerName: String
-    let model: String
-    let effort: String
-    let models: [Model]
-    private let inference: TOMLTable
+    public let home: URL
+    public let providerID: String
+    public let providerName: String
+    public let model: String
+    public let effort: String
+    public let models: [Model]
+    private let inference: String
 
-    static var defaultHome: URL {
+    public static var defaultHome: URL {
         if let path = ProcessInfo.processInfo.environment["CODEX_HOME"], !path.isEmpty {
             return URL(fileURLWithPath: (path as NSString).expandingTildeInPath, isDirectory: true)
         }
         return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".codex", isDirectory: true)
     }
 
-    init(home: URL = Self.defaultHome) throws {
+    public init(home: URL = Self.defaultHome) throws {
         self.home = home
         let source: TOMLTable
         do { source = try TOMLTable(string: String(contentsOf: home.appendingPathComponent("config.toml"), encoding: .utf8)) }
@@ -106,13 +106,13 @@ struct CodexConfiguration {
                                  efforts: selectedEffort.isEmpty ? [] : [selectedEffort], defaultEffort: selectedEffort), at: 0)
         }
         models = choices
-        inference = output
+        inference = output.convert()
     }
 
     /// A private, temporary Codex home. It is removed when the process finishes or fails to start.
-    func prepare(model: String, effort: String, endpoint: String,
+    public func prepare(model: String, effort: String, endpoint: String,
                  environment: [String: String] = ProcessInfo.processInfo.environment) throws -> CodexRun {
-        let config = try TOMLTable(string: inference.convert())
+        let config = try TOMLTable(string: inference)
         config["model"] = model
         if effort.isEmpty { config.remove(at: "model_reasoning_effort") }
         else { config["model_reasoning_effort"] = effort }
@@ -149,9 +149,9 @@ struct CodexConfiguration {
     }
 }
 
-final class CodexRun {
-    let home: URL
+public final class CodexRun {
+    public let home: URL
     init(home: URL) { self.home = home }
-    func cleanUp() { try? FileManager.default.removeItem(at: home) }
+    public func cleanUp() { try? FileManager.default.removeItem(at: home) }
     deinit { cleanUp() }
 }

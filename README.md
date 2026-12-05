@@ -18,6 +18,8 @@ Each run gets a private temporary configuration containing the selected provider
 
 GitHub Actions builds an Apple silicon DMG and ZIP on pushes to `main`. A `relay-v*` tag publishes a preview release after tests and compilation pass. Builds are ad-hoc signed, **not Apple-notarized**; macOS may require approval in **System Settings → Privacy & Security**. Developer ID signing and notarization are needed for a normal trusted distribution.
 
+The preview builds with Xcode 26. Apple's optional macOS 27 on-device image-description path is disabled for SDK compatibility; Vision tagging and remote model image tools remain available.
+
 Local build (full Xcode 26+ required):
 
 ```sh

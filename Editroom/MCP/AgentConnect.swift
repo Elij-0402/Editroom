@@ -191,13 +191,14 @@ final class AgentConnect: ObservableObject {
     /// `from` tells Editroom which app is calling (so a disconnected one can be turned away).
     static func launcherScript(from: String = "") -> String {
         let binary = Bundle.main.executableURL?.path ?? "/Applications/Editroom Relay.app/Contents/MacOS/Editroom Relay"
+        let executableName = Bundle.main.executableURL?.lastPathComponent ?? "Editroom Relay"
         return """
         #!/bin/sh
         # Starts Editroom's connection for AI apps (Claude, ChatGPT's Codex).
         app=\(shellQuote(binary))
         if [ ! -x "$app" ]; then
           found=$(/usr/bin/mdfind 'kMDItemCFBundleIdentifier == "\(editroomBundleID)"' | /usr/bin/head -n 1)
-          [ -n "$found" ] && app="$found/Contents/MacOS/Editroom"
+          [ -n "$found" ] && app="$found/Contents/MacOS/\(executableName)"
         fi
         [ -x "$app" ] || app="/Applications/Editroom Relay.app/Contents/MacOS/Editroom Relay"
         exec "$app" --mcp\(from.isEmpty ? "" : " --from \(from)")
