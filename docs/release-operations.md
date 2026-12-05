@@ -15,6 +15,8 @@
 
 `build-info.json` 记录版本、构建号、提交、工作树状态和构建输入指纹。包校验会只读挂载 DMG，与 ZIP 逐文件对照，再核验许可、底片、安装图标及 FFmpeg 签名以外的内容。验收 ZIP 不包含凭据或测试配置夹具。
 
+验收归档要求原生结果通过、截图存在，原生验收与安装包的输入指纹均与当前源码一致，且包验证日志对应当前干净构建。脚本、测试或构建输入发生变化后须重新验收、打包和验证，不能复用过期证据。
+
 脚本保留 `build-relay.sh`、`verify-relay.sh` 等入口；`release.sh` 只构建，`publish.sh` 禁止使用原上游发布流程。当前为 ad-hoc 签名，未完成 Developer ID 签名/公证；自动更新没有连接上游 feed。
 
 ## 许可材料维护
@@ -23,6 +25,7 @@
 - 更改依赖版本时，重新核查锁定版本的 LICENSE 和内嵌通知；同步 `license-dependencies.json`、完整许可、NOTICE、副本、离线 HTML 及 `licenses-manifest.json`。只改哈希来绕过检查不构成审查。
 - 更换 FFmpeg 时更新 source.json、源码包和配置，使用锁定脚本重建生成 build-record；禁止将来源不明的预编译程序塞回 Vendor。
 - 历史 Relay 安装包缺少分发材料这一问题不能靠新包倒推解决。需单独追溯旧二进制的确切来源，补公告/许可/对应源码或提供升级说明；本次重编译源码包不能冒充旧二进制的对应源码。保留旧校验和，不静默替换已公开二进制。
+- 两份历史 Relay 包的校验和、依赖版本和 FFmpeg 二进制来源已经核对；发现旧 FFmpeg 的最低部署目标为 27.2。更正稿及补充包说明见 [历史分发补充](releases/historical-relay-notice-2026-12-05.md)，当前尚未改动公开 Release。
 
 ## Relay 升级迁移
 

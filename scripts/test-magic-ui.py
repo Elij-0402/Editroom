@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import sys
 
+from distribution import source_fingerprint
+
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build" / "magic-ui-acceptance"
 SOURCE = BUILD / "source"
@@ -57,6 +59,7 @@ def main():
 
     manifest = {
         "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "source_fingerprint": source_fingerprint(ROOT),
         "product_sources": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                             for p in sorted((ROOT / "Editroom").rglob("*.swift"))},
         "entry_point": "A test call is injected only into the build copy, before app startup.",

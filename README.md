@@ -43,11 +43,12 @@ ZXQ Cut 是原 Editroom Relay 的新品牌。1.3.0 / build 32 的发布说明见
 安装完整 Xcode 26 或更高版本，在仓库目录运行：
 
 ```sh
-swift test
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 python3 -m unittest discover -s Tests/ReleaseTools -v
 python3 scripts/test-magic-ui.py
 bash scripts/build-relay.sh
 bash scripts/verify-relay.sh
+python3 scripts/archive-acceptance.py
 ```
 
 产物在 `dist/`。脚本名称中的 `relay` 是保留的构建入口；输出名称均为 ZXQ Cut。`main`、`Feture` 和 PR 执行测试与构建；只有受限的 `zxq-cut-v*` 标签或手动发布任务会运行发布器。未提交的构建会被发布器拒绝。
