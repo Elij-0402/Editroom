@@ -60,6 +60,8 @@ DMG 和 ZIP 安装包输出到 `dist/`。
 CI 提供 `Editroom-Relay-acceptance`（日志与原生渲染图）和 `Editroom-Relay-macOS-arm64`（安装包）两个产物。
 只有 `relay-v*` 标签或明确指定发布标签的手动任务才发布 Release。验收范围和复现步骤见 [验收说明](docs/magic-ui-acceptance.md)。
 
+Release 同时提供构建来源、校验和及验收证据。维护者的合并、通知和回退步骤见 [发布与回滚](docs/release-operations.md)。
+
 ## 许可
 
 本项目采用 [MIT 许可证](LICENSE)。

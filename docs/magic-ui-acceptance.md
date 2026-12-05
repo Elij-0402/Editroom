@@ -34,13 +34,15 @@ UI 验收脚本把当前源码复制到 `build/magic-ui-acceptance/source`，仅
 ## CI/CD
 
 `Build Editroom Relay` 在 `main`、`Feture` push、PR 和手动运行时执行上述流程。任一步失败都会阻止打包/发布继续。
-失败时也上传已有验收证据，保留 14 天：
+失败时也上传已有验收证据，保留 90 天；成功发布另附验收 ZIP 长期保存：
 
 - `Editroom-Relay-acceptance`：配置测试、UI 构建/测试、Release 构建及安装包校验日志；UI 结果 JSON、源码清单和 PNG。
 - `Editroom-Relay-macOS-arm64`：DMG、ZIP、SHA256SUMS.txt，仅在成功后上传。
 
 普通分支和 PR 不创建正式 Release。发布仍由 `relay-v*` 标签或手动 `release_tag` 触发，并依赖构建成功。
-手动重建早于该 UI 套件的旧标签时，明确记录原生 UI 套件不适用，保留原版本的配置测试、构建及包完整性校验。
+发布前校验标签提交已合入 main、版本匹配且有专属发布说明；旧版发布包保留原文件，不用新发布器覆盖。
+来源提交、版本和构建号记录在 `build-info.json`，包校验核对该信息；公开 Release 不覆盖附件。
+合并、分支清理、失败通知和回滚操作见 [发布与回滚](release-operations.md)。
 
 ## 人工验收与范围
 

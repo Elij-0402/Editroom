@@ -22,4 +22,23 @@ ditto "$APP" "$STAGE/Editroom Relay.app"
 ln -s /Applications "$STAGE/Applications"
 hdiutil create -ov -volname 'Editroom Relay' -srcfolder "$STAGE" -format UDZO \
   "$DIST/Editroom-Relay-macOS-arm64.dmg"
-(cd "$DIST" && shasum -a 256 Editroom-Relay-macOS-arm64.zip Editroom-Relay-macOS-arm64.dmg > SHA256SUMS.txt)
+python3 - "$APP/Contents/Info.plist" "$DIST/build-info.json" "$ROOT" <<'PY'
+import json
+import plistlib
+from pathlib import Path
+import subprocess
+import sys
+
+with open(sys.argv[1], 'rb') as source:
+    info = plistlib.load(source)
+metadata = {
+    'source_commit': subprocess.check_output(['git', '-C', sys.argv[3], 'rev-parse', 'HEAD'], text=True).strip(),
+    'version': info['CFBundleShortVersionString'],
+    'build': info['CFBundleVersion'],
+    'bundle_id': info['CFBundleIdentifier'],
+    'architecture': 'arm64',
+    'signing': 'ad-hoc; not Apple-notarized',
+}
+Path(sys.argv[2]).write_text(json.dumps(metadata, indent=2) + '\n')
+PY
+(cd "$DIST" && shasum -a 256 Editroom-Relay-macOS-arm64.zip Editroom-Relay-macOS-arm64.dmg build-info.json > SHA256SUMS.txt)

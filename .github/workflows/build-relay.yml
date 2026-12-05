@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Existing relay-v* tag to rebuild and publish (blank builds the selected ref only)'
+        description: 'Existing relay-v* tag on main to publish (blank only builds the selected ref)'
         required: false
         type: string
 
@@ -29,45 +29,35 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           [[ "$RELEASE_TAG" == relay-v* ]] && git check-ref-format "refs/tags/$RELEASE_TAG"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate merged release source
+        if: startsWith(github.ref, 'refs/tags/relay-v') || inputs.release_tag != ''
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: bash scripts/validate-release.sh "$RELEASE_TAG"
+      - name: Release tooling regression tests
+        run: |
+          mkdir -p build/acceptance
+          python3 -m unittest discover -s Tests/ReleaseTools -v 2>&1 | tee build/acceptance/release-tools-tests.log
       - name: Configuration regression tests
         run: |
           mkdir -p build/acceptance
           swift test 2>&1 | tee build/acceptance/configuration-tests.log
       - name: Native Magic UI acceptance
-        env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
-        run: |
-          if [[ -f scripts/test-magic-ui.py ]]; then
-            python3 scripts/test-magic-ui.py
-          elif [[ -n "$RELEASE_TAG" ]]; then
-            echo '::notice::Rebuilding an older release that predates the Magic UI acceptance suite.'
-          else
-            echo '::error::Magic UI acceptance script is missing.'
-            exit 1
-          fi
+        run: python3 scripts/test-magic-ui.py
       - name: Build and package Apple silicon app
         run: bash scripts/build-relay.sh 2>&1 | tee build/acceptance/package-build.log
       - name: Verify distribution packages
-        env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
-        run: |
-          if [[ -f scripts/verify-relay.sh ]]; then
-            bash scripts/verify-relay.sh 2>&1 | tee build/acceptance/package-verification.log
-          elif [[ -n "$RELEASE_TAG" ]]; then
-            cd dist
-            shasum -a 256 -c SHA256SUMS.txt
-            hdiutil verify Editroom-Relay-macOS-arm64.dmg
-            unzip -tq Editroom-Relay-macOS-arm64.zip
-          else
-            echo '::error::Package verification script is missing.'
-            exit 1
-          fi
+        run: bash scripts/verify-relay.sh 2>&1 | tee build/acceptance/package-verification.log
+      - name: Archive release acceptance evidence
+        run: python3 scripts/archive-acceptance.py
       - name: Upload acceptance evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Editroom-Relay-acceptance
           path: |
@@ -76,14 +66,19 @@ jobs:
             build/acceptance/magic-ui/*.json
             build/acceptance/magic-ui/*.png
           if-no-files-found: warn
-          retention-days: 14
-      - uses: actions/upload-artifact@v4
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Editroom-Relay-macOS-arm64
-          path: dist/*
+          path: |
+            dist/Editroom-Relay-macOS-arm64.dmg
+            dist/Editroom-Relay-macOS-arm64.zip
+            dist/SHA256SUMS.txt
+            dist/build-info.json
+            dist/acceptance-evidence.zip
           if-no-files-found: error
   release:
-    if: startsWith(github.ref, 'refs/tags/relay-v') || (github.event_name == 'workflow_dispatch' && startsWith(inputs.release_tag, 'relay-v'))
+    if: github.repository == 'Elij-0402/Editroom' && (startsWith(github.ref, 'refs/tags/relay-v') || (github.event_name == 'workflow_dispatch' && startsWith(inputs.release_tag, 'relay-v')))
     needs: build
     runs-on: ubuntu-latest
     concurrency:
@@ -92,7 +87,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: Editroom-Relay-macOS-arm64
           path: dist
@@ -101,19 +100,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: python3 scripts/publish-relay.py
+  notify-failure:
+    if: always() && github.repository == 'Elij-0402/Editroom' && github.event_name != 'pull_request' && (needs.build.result == 'failure' || needs.release.result == 'failure') && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/relay-v'))
+    needs: [build, release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Assign a failure report to the repository owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          cat > release-notes.md <<'NOTES'
-          Editroom Relay community build for Apple silicon Macs (macOS 14+), with the black-and-gold ZXQ app icon.
-
-          In Magic, choose the CC Switch tab after Local. Select a Responses-compatible provider in CC Switch first. This mode uses your own provider credentials and billing; it does not require an official account. The Codex tab uses your official account.
-
-          Download the DMG or ZIP below. This build is ad-hoc signed and is not Apple-notarized. macOS may require explicit approval in Privacy & Security. Automatic updates from the upstream app are disabled. Real-footage editing needs broader validation; protocol compatibility varies by provider.
-          NOTES
-          # Make reruns safe: a tag may already have a release when a failed workflow is retried.
-          if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
-            # Preserve existing release notes and title, including manually written instructions.
-            gh release upload "$RELEASE_TAG" --repo "$GH_REPO" dist/* --clobber
-          else
-            gh release create "$RELEASE_TAG" --repo "$GH_REPO" dist/* \
-              --verify-tag --latest --title "Editroom Relay $RELEASE_TAG" --notes-file release-notes.md
-          fi
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          repo = os.environ['GH_REPO']
+          title = 'CI/CD failure: run ' + os.environ['RUN_ID']
+          issues = json.loads(subprocess.check_output(['gh', 'issue', 'list', '--repo', repo, '--state', 'all', '--search', 'in:title "' + title + '"', '--json', 'title'], text=True))
+          if not any(issue['title'] == title for issue in issues):
+              payload = {'title': title, 'body': 'Build or release failed. Inspect ' + os.environ['RUN_URL'] + '\n\nOwner: Elij-0402. Follow docs/release-operations.md before retrying or rolling back.', 'assignees': ['Elij-0402']}
+              subprocess.run(['gh', 'api', '--method', 'POST', 'repos/' + repo + '/issues', '--input', '-'], input=json.dumps(payload), text=True, check=True)
+          PY
